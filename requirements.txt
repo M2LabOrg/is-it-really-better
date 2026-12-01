@@ -1,0 +1,5 @@
+# Core (runs in the browser too): pinned per chapter as chapters arrive
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+matplotlib>=3.9
