@@ -63,4 +63,6 @@ Use the *Comment* link next to any section on the website, or [open an issue](ht
 
 ## Licence
 
+M2Lab is my independent, personal initiative, done in my own time. It is not affiliated with, endorsed by or speaking for any employer.
+
 Text and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE-text`). Code: MIT (see `LICENSE`). © 2026 Michel d. S. Mesquita, M2Lab.
