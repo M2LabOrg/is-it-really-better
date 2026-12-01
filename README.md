@@ -1,5 +1,17 @@
 <p align="center"><img src="assets/cover.png" alt="Cover of Is It Really Better?" width="360"></p>
 
+<p align="center">
+  <a href="https://www.m2lab.io/books/is-it-really-better"><img alt="Read online at m2lab.io/books" src="https://img.shields.io/badge/read%20online-m2lab.io%2Fbooks-0e1b2c?style=flat-square"></a>
+  <a href="https://www.m2lab.io/books/is-it-really-better"><img alt="Early access: 0 of 12 chapters" src="https://img.shields.io/badge/early%20access-0%20of%2012%20chapters-e0a640?style=flat-square"></a>
+  <a href="https://www.m2lab.io/books/is-it-really-better#notify"><img alt="Get new chapters by email" src="https://img.shields.io/badge/new%20chapters-by%20email-e0a640?style=flat-square"></a>
+  <br>
+  <img alt="Runs in your browser and on free Colab" src="https://img.shields.io/badge/runs%20in-browser%20%7C%20free%20Colab-2ea44f?style=flat-square">
+  <img alt="Made with Python" src="https://img.shields.io/badge/made%20with-Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <a href="LICENSE-text"><img alt="Text licence: CC BY 4.0" src="https://img.shields.io/badge/text-CC%20BY%204.0-lightgrey?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/code-MIT-blue?style=flat-square"></a>
+  <a href="https://github.com/M2LabOrg/is-it-really-better/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/M2LabOrg/is-it-really-better?style=flat-square"></a>
+</p>
+
 # Is It Really Better?
 ### Honest statistics for evaluating LLMs and AI agents
 
