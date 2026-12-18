@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://www.m2lab.io/books/is-it-really-better"><img alt="Read online at m2lab.io/books" src="https://img.shields.io/badge/read%20online-m2lab.io%2Fbooks-0e1b2c?style=flat-square"></a>
-  <a href="https://www.m2lab.io/books/is-it-really-better"><img alt="Early access: 0 of 12 chapters" src="https://img.shields.io/badge/early%20access-0%20of%2012%20chapters-e0a640?style=flat-square"></a>
+  <a href="https://www.m2lab.io/books/is-it-really-better"><img alt="Early access: 1 of 12 chapters" src="https://img.shields.io/badge/early%20access-1%20of%2012%20chapters-e0a640?style=flat-square"></a>
   <a href="https://www.m2lab.io/books/is-it-really-better#notify"><img alt="Get new chapters by email" src="https://img.shields.io/badge/new%20chapters-by%20email-e0a640?style=flat-square"></a>
   <br>
   <img alt="Runs in your browser and on free Colab" src="https://img.shields.io/badge/runs%20in-browser%20%7C%20free%20Colab-2ea44f?style=flat-square">
@@ -19,13 +19,13 @@
 
 Most decisions about AI are made on single demos and first impressions: a new prompt looks better, a new model tops a leaderboard, an update feels worse. This book teaches how LLMs and AI agents really work by building and testing them on things people care about at work and at home, and gives you the skills to know, with evidence, when something is really better.
 
-Every chapter answers a question you might actually have, teaches part of how LLMs or agents work, surprises you with a result you can rerun yourself, and leaves you with a checklist and a new function in the companion package `isitbetter` (arriving with chapter 1). Statistics (including design of experiments and Bayesian methods) is learned along the way, when the project needs it.
+Every chapter answers a question you might actually have, teaches part of how LLMs or agents work, surprises you with a result you can rerun yourself, and leaves you with a checklist and a new function in the companion package [`isitbetter`](package/). Statistics (including design of experiments and Bayesian methods) is learned along the way, when the project needs it.
 
 ## Contents
 
 **Part A. How an LLM answers**
 
-1. Does "take a deep breath" make AI smarter? *(coming soon)*
+1. [Does "take a deep breath" make AI smarter?](https://www.m2lab.io/books/is-it-really-better/01-take-a-deep-breath/) · [notebook](chapters/01-take-a-deep-breath/chapter.ipynb) · <a href="https://colab.research.google.com/github/M2LabOrg/is-it-really-better/blob/main/chapters/01-take-a-deep-breath/chapter.ipynb"><img alt="Open chapter 1 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" align="center"></a>
 2. Why did it answer differently this time? *(coming soon)*
 3. Which chatbot should I trust with my money questions? *(coming soon)*
 
@@ -53,7 +53,7 @@ Every chapter answers a question you might actually have, teaches part of how LL
 
 1. **In the page**: every chapter on [m2lab.io/books](https://www.m2lab.io/books) has live Python cells that run in your browser. Nothing to install.
 2. **In Google Colab**: each chapter has an *Open in Colab* button. It runs on Colab's free CPU under your own Google account.
-3. **On your own machine**: `pip install -r requirements.txt`, then open `chapters/NN-slug/chapter.ipynb` in Jupyter or VS Code.
+3. **On your own machine**: `pip install -r requirements.txt` and `pip install ./package`, then open `chapters/NN-slug/chapter.ipynb` in Jupyter or VS Code. Each chapter folder also has `check.py`, which reruns every number in the chapter.
 
 No paid API is needed on the main path: chapters use recorded runs (labelled with model and date) or simulated data (labelled as simulated). Optional cells let you rerun experiments live with your own API key or a local model.
 
