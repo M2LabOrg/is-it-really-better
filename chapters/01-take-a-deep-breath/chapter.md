@@ -5,7 +5,7 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 # Chapter 1. Does "take a deep breath" make AI smarter?
 
 ::: video ch01-v0
-**Video 1.0** Welcome to Chapter 1 (30 seconds, captions available). A presenter introduces Maya's puzzle and what you will be able to do by the end of the chapter. The presenter is an AI avatar made with Google Vids, and everything said is also in Section 1.
+**Video 1.0** Welcome to Chapter 1 (about 30 seconds, captions available). A presenter introduces Maya's puzzle and what you will be able to do by the end of the chapter. The presenter is an AI avatar made with Google Vids, and everything said is also in Section 1.
 :::
 
 ::: route

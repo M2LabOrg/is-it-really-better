@@ -98,7 +98,7 @@ figs = re.findall(r"^\*\*Figure 1\.(\d+)\*\*", SRC, re.M); vids = re.findall(r"^
 ok("figures and videos are numbered in reading order", figs == [str(i) for i in range(1, 19)] and vids == [str(i) for i in range(13)])
 ok("the drawings carry the same numbers", all(re.search(rf"^::: fig {k}\n\*\*Figure {re.escape(v[0])}\*\*", SRC, re.M) for k, v in __import__("diagrams").D.items()))
 if PAGE: ok("each video's title carries its number", all(f"Video 1.{i} " in json.loads((HERE / f"video/ch01-v{i}.json").read_text())["title"] for i in range(1, 13)))
-BOOK = re.sub(r"^::: tutorial .*?^:::\n", "", SRC, flags=re.S | re.M); say = " ".join(l.get("say", "") for i in range(1, 13) if PAGE for sc in json.loads((HERE / f"video/ch01-v{i}.json").read_text())["scenes"] for l in sc["lines"])
+BOOK = re.sub(r"^::: tutorial .*?^:::\n", "", SRC, flags=re.S | re.M); say = " ".join(l.get("say", "") for i in range(13) if PAGE for sc in json.loads((HERE / f"video/ch01-v{i}.json").read_text())["scenes"] for l in sc["lines"])
 ok("chance, never luck", not re.search(r"\bun?luck|\bluck", BOOK + say + (HERE / "figures/figures.js").read_text() + (HERE / "figures/diagrams.py").read_text(), re.I))
 ok("no em dashes", "—" not in SRC)
 ok("Figure 1.18: a gain of 10 points by chance is as common as Figure 1.10 and the formula say", abs(PG["0.0|40|1"]["big"] - (1 - NormalDist(0, 10.4).cdf(8.75))) < .05 and abs(PG["0.0|40|1"]["big"] - F["big200"] / 200) < .05)
