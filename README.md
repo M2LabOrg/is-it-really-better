@@ -25,7 +25,7 @@ Every chapter answers a question you might actually have, teaches part of how LL
 
 **Part A. How an LLM answers**
 
-1. [Does "take a deep breath" make AI smarter?](https://www.m2lab.io/books/is-it-really-better/01-take-a-deep-breath/) · [notebook](chapters/01-take-a-deep-breath/chapter.ipynb) · <a href="https://colab.research.google.com/github/M2LabOrg/is-it-really-better/blob/main/chapters/01-take-a-deep-breath/chapter.ipynb"><img alt="Open chapter 1 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" align="center"></a>
+1. [Does "take a deep breath" make AI smarter?](https://www.m2lab.io/books/is-it-really-better/01-take-a-deep-breath/) · notebooks: [Python](chapters/01-take-a-deep-breath/chapter.ipynb), [R](chapters/01-take-a-deep-breath/chapter-r.ipynb) · <a href="https://colab.research.google.com/github/M2LabOrg/is-it-really-better/blob/main/chapters/01-take-a-deep-breath/chapter.ipynb"><img alt="Open chapter 1 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" align="center"></a>
 2. Why did it answer differently this time? *(coming soon)*
 3. Which chatbot should I trust with my money questions? *(coming soon)*
 
@@ -51,7 +51,7 @@ Every chapter answers a question you might actually have, teaches part of how LL
 
 ## Running the code (free)
 
-1. **In the page**: every chapter on [m2lab.io/books](https://www.m2lab.io/books) has live Python cells that run in your browser. Nothing to install.
+1. **In the page**: every chapter on [m2lab.io/books](https://www.m2lab.io/books) has live code cells, in Python or R, that run in your browser. Nothing to install.
 2. **In Google Colab**: each chapter has an *Open in Colab* button. It runs on Colab's free CPU under your own Google account.
 3. **On your own machine**: `pip install -r requirements.txt` and `pip install ./package`, then open `chapters/NN-slug/chapter.ipynb` in Jupyter or VS Code. Each chapter folder also has `check.py`, which reruns every number in the chapter.
 
