@@ -12,7 +12,7 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 :::
 
 ::: budget
-**Two sittings: about 31 minutes, then about 39, for the main text.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
+**Two sittings of main text: about 31 minutes, then about 39.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
 
 | Sitting 1: why one result can mislead you | minutes |
 |---|---|
@@ -31,7 +31,7 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 | 9. Exercises | 5 |
 | 10. Summary, and what to do on Monday | 4 |
 | **Sitting 2 total** | **39** |
-| 11. Your turn: write the verdict (optional code challenge) | +8 |
+| 11. Your turn: write the verdict (optional) | +8 |
 :::
 
 # Sitting 1
@@ -403,7 +403,7 @@ Maya's evening (+15) and her next morning (−5) both lie inside the bands, wher
 ::::
 
 ::: sitting End of sitting 1
-This is a good place to stop. We have seen that an AI assistant is stochastic: it picks its words by chance, so a score moves from run to run. We have seen that a gain on 40 questions typically moves by about 11 points when nothing has changed, and that more than 22 points would be unusual. Take a break, and come back for sitting 2 (39 minutes). It gives you a sharper test, the code to run it, and a change that really does help Maya.
+This is a good place to stop. We have seen that an AI assistant is stochastic: it picks its words by chance, so a score moves from run to run. We have seen that a gain on 40 questions typically moves by about 11 points when nothing has changed, and that more than 22 points would be unusual. Take a break, and come back for sitting 2 (about 39 minutes). It gives you a sharper test, the code to run it, and a change that really does help Maya.
 :::
 
 # Sitting 2
