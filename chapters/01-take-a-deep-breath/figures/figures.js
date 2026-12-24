@@ -1,4 +1,4 @@
-// Figures 1.1, 1.2, 1.4 and 1.6 and the result card of Chapter 1. All data come from figures/model.py
+// Figures 1.7, 1.10, 1.14 and 1.18 and the result card of Chapter 1. All data come from figures/model.py
 // (window.CH1: figdata.json and playground.json); the page only draws them.
 (function(){
   "use strict";
@@ -11,7 +11,7 @@
   function runner(){ var t = null; return function(n, ms, step, done){ clearInterval(t); if (calm || !n) { for (var i = 0; i < n; i++) step(i, i === n - 1); if (done) done(); return; }
     var k = 0; t = setInterval(function(){ step(k, k === n - 1); if (++k >= n) { clearInterval(t); if (done) done(); } }, ms); }; }
 
-  // ---------------------------------------------------------------- Figure 1.1: one question, asked again and again
+  // ---------------------------------------------------------------- Figure 1.7: one question, asked again and again
   (function(){
     var n = 0, right = 0, go = runner(), rows = [].slice.call(document.querySelectorAll("#ask .tokrow")), dots = $("ask-dots"), MAX = D.picks.length;
     function mark(j){ rows.forEach(function(r, i){ r.classList.toggle("on", i === j); }); }
@@ -23,10 +23,10 @@
     on("ask-go", function(){ if (busy || n >= MAX) return; if (calm) return one(true); busy = true; $("ask-a").textContent = "15% of £240 is £ …";
       go(7, 70, function(i){ mark((i * 3 + n) % 4); }, function(){ busy = false; one(true); }); });
     on("ask-ten", function(){ if (busy) return; busy = true; go(Math.min(10, MAX - n), 60, function(){ one(true); }, function(){ busy = false; }); });
-    on("ask-rs", function(){ go(0); busy = false; n = right = 0; dots.textContent = ""; mark(-1); $("ask-a").textContent = "15% of £240 is £ …"; $("ask-c").textContent = "No customer yet"; });
+    on("ask-rs", function(){ go(0); busy = false; n = right = 0; dots.textContent = ""; mark(-1); $("ask-a").textContent = "15% of £240 is £ …"; $("ask-c").textContent = "No customer yet. Press play."; });
   })();
 
-  // ---------------------------------------------------------------- Figure 1.2: Maya's comparison, repeated
+  // ---------------------------------------------------------------- Figure 1.10: Maya's comparison, repeated
   function grid(id){ var g = $(id); for (var i = 0; i < 40; i++) g.appendChild(document.createElement("i")); return g.children; }
   (function(){
     var A = grid("rr-a"), B = grid("rr-b"), n = 0, go = runner(), svg = $("rr-s"), W = 360, H = 158, y0 = 122, X = function(v){ return 18 + (v + 32.5) * (W - 36) / 65; };
@@ -38,10 +38,10 @@
       var st = Math.min(9.2, (y0 - 20) / mx), r = Math.max(2.3, Math.min(4.3, st * 0.62)); c = {};
       for (k = 0; k < n; k++) { var v = D.gains[k]; c[v] = (c[v] || 0) + 1; s += '<circle class="' + (k === n - 1 ? "last" : "d") + '" cx="' + X(v).toFixed(1) + '" cy="' + (y0 - 1 - r - (c[v] - 1) * st).toFixed(1) + '" r="' + r.toFixed(1) + '"/>'; }
       svg.innerHTML = s;
-      if (!n) { $("rr-av").textContent = $("rr-bv").textContent = "0 of 40"; $("rr-g").textContent = $("rr-m").textContent = "."; $("rr-n").textContent = "0"; $("rr-st").textContent = "Press play for Maya’s first evening."; [A, B].forEach(function(q){ for (var i = 0; i < 40; i++) q[i].className = ""; }); return; }
+      if (!n) { $("rr-av").textContent = $("rr-bv").textContent = "0 of 40"; $("rr-g").textContent = $("rr-m").textContent = "…"; $("rr-n").textContent = "0"; $("rr-st").textContent = "Press play for Maya’s first evening."; [A, B].forEach(function(q){ for (var i = 0; i < 40; i++) q[i].className = ""; }); return; }
       var p = D.runs[n - 1], ra = 0, rb = 0; for (var i = 0; i < 40; i++) { A[i].className = p[0][i] === "1" ? "b" : ""; B[i].className = p[1][i] === "1" ? "o" : ""; ra += +p[0][i]; rb += +p[1][i]; }
-      $("rr-av").textContent = ra + " of 40"; $("rr-bv").textContent = rb + " of 40"; $("rr-g").textContent = sgn(D.gains[n - 1]) + " points"; $("rr-m").textContent = n > 1 ? sgn(sum / n, 1) + " points" : "."; $("rr-n").textContent = n;
-      $("rr-st").textContent = n === 1 ? "Maya’s first evening." : n === 2 ? "The next morning." : n >= 200 ? "All 200 comparisons." : "Comparison " + n + ".";
+      $("rr-av").textContent = ra + " of 40"; $("rr-bv").textContent = rb + " of 40"; $("rr-g").textContent = sgn(D.gains[n - 1]) + " points"; $("rr-m").textContent = n > 1 ? sgn(sum / n, 1) + " points" : "…"; $("rr-n").textContent = n;
+      $("rr-st").textContent = n === 1 ? "Maya’s first evening." : n === 2 ? "The next morning." : n >= 200 ? "All 200 comparisons." : "Comparison " + n + "…";
     }
     on("rr-go", function(){ go(0); if (n < 200) { n++; draw(); } });
     on("rr-ten", function(){ go(Math.min(10, 200 - n), 110, function(){ n = Math.min(200, n + 1); draw(); }); });
@@ -49,7 +49,7 @@
     draw();
   })();
 
-  // ---------------------------------------------------------------- Figure 1.4: the shuffle test
+  // ---------------------------------------------------------------- Figure 1.14: the shuffle test
   (function(){
     var A = grid("sh-a"), B = grid("sh-b"), n = 0, go = runner(), svg = $("sh-s"), T = D.tops, W = 360, y0 = 128, bw = 21, X = function(g){ return 180 + g / 5 * bw; };
     function pile(el, k, cls){ var ix = []; for (var i = 0; i < 40; i++) ix.push(i); if (n) for (i = 39; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = ix[i]; ix[i] = ix[j]; ix[j] = t; } for (i = 0; i < 40; i++) el[ix[i]].className = i < k ? cls : ""; }
@@ -63,8 +63,8 @@
       svg.innerHTML = s;
       var a = n ? 48 - T[n - 1] : 21, b = n ? T[n - 1] : 27; pile(A, a, n ? "g" : "b"); pile(B, b, n ? "g" : "o");
       $("sh-al").textContent = n ? "New pile 1" : "Without the four words"; $("sh-bl").textContent = n ? "New pile 2" : "With the four words"; $("sh-av").textContent = a + " right"; $("sh-bv").textContent = b + " right";
-      $("sh-n").textContent = n.toLocaleString("en-GB"); $("sh-g").textContent = sgn(2.5 * (b - a)) + " points"; $("sh-h").textContent = hit; $("sh-p").textContent = n ? (hit / n).toFixed(2) : ".";
-      $("sh-st").textContent = n ? (n >= T.length ? "All 2,000 shuffles." : "Shuffle " + n.toLocaleString("en-GB") + ".") : "Maya’s real piles. Press play to shuffle.";
+      $("sh-n").textContent = n.toLocaleString("en-GB"); $("sh-g").textContent = sgn(2.5 * (b - a)) + " points"; $("sh-h").textContent = hit; $("sh-p").textContent = n ? (hit / n).toFixed(2) : "…";
+      $("sh-st").textContent = n ? (n >= T.length ? "All 2,000 shuffles." : "Shuffle " + n.toLocaleString("en-GB") + "…") : "Maya’s real piles. Press play to shuffle.";
     }
     on("sh-go", function(){ go(0); if (n < T.length) { n++; draw(); } });
     on("sh-hun", function(){ var to = Math.min(T.length, n + 100); go(25, 45, function(i, last){ n = last ? to : Math.min(to, n + 4); draw(); }); });
@@ -73,7 +73,7 @@
     draw();
   })();
 
-  // ---------------------------------------------------------------- Figure 1.6: plan a fair test
+  // ---------------------------------------------------------------- Figure 1.18: plan a fair test
   (function(){
     var root = $("plan"), svg = $("pl-s"), go = runner(), W = 360, y0 = 138, w = 24, X = function(v){ return 12 + (v + 30) / 5 * w; }, shown = null, WORD = {"0.0": "does nothing", "0.3": "helps a little", "0.6": "helps", "1.0": "helps a lot"};
     var pick = function(k){ return root.querySelector('input[name="pl-' + k + '"]:checked').value; }, key = function(){ return pick("e") + "|" + pick("n") + "|" + pick("k"); };
@@ -86,7 +86,7 @@
       svg.innerHTML = s + '<text x="180" y="167" text-anchor="middle">gain each shop owner sees, in points</text>';
     }
     function tiles(){ var d = shown && PG[shown], n = +pick("n") * +pick("k"); $("pl-q").textContent = n.toLocaleString("en-GB");
-      $("pl-big").textContent = d ? Math.round(400 * d.big) + " of 400" : "."; $("pl-ok").textContent = d ? Math.round(400 * d.flag) + " of 400" : "."; }
+      $("pl-big").textContent = d ? Math.round(400 * d.big) + " of 400" : "…"; $("pl-ok").textContent = d ? Math.round(400 * d.flag) + " of 400" : "…"; }
     function changed(){ go(0); shown = null; plot(1); tiles(); var k = key(); root.querySelectorAll("button.chip").forEach(function(b){ var y = b.dataset.p === k; b.classList.toggle("on", y); b.setAttribute("aria-pressed", y); });
       $("pl-st").textContent = "An idea that " + WORD[pick("e")] + ", tested on " + pick("n") + " questions, " + (pick("k") === "1" ? "one run" : pick("k") + " runs") + " of each version."; }
     root.querySelectorAll("input").forEach(function(i){ i.addEventListener("change", changed); });
@@ -104,7 +104,7 @@
     T("+15", 70, 255, "700 96px " + S, "#c4561c"); T("points, one evening", 75, 300, "28px " + S, "#5b5b57");
     T("−5", 430, 255, "700 96px " + S, "#c4561c"); T("points, the next morning", 435, 300, "28px " + S, "#5b5b57");
     T("+14.75", 790, 255, "700 96px " + S, "#2f7d45"); T("points, “step by step”", 795, 300, "28px " + S, "#5b5b57");
-    T("On 40 questions, luck alone makes a gap of 15 points about one time in four.", 70, 400, "30px " + R, "#222");
+    T("On 40 questions, chance alone makes a gap of 15 points about one time in four.", 70, 400, "30px " + R, "#222");
     T("“Step by step” was tested ten times over, and its error bar (8 to 21) stays clear of zero.", 70, 446, "30px " + R, "#222");
     T("Ask for the error bar before you believe the gain.", 70, 520, "700 32px " + R, "#222");
     T("Simulated assistant, not a real AI model · Is It Really Better?, Chapter 1 · m2lab.io/books", 70, 610, "24px " + S, "#5b5b57");
