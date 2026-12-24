@@ -7,7 +7,10 @@ import itertools, json, math, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE / "figures"), str(HERE.parents[1] / "_build")]
 import cellparse as cellkit, model
-SRC = (HERE / "chapter.md").read_text(); TEXT = re.sub(r"\s+", " ", SRC)
+RAW = SRC = (HERE / "chapter.md").read_text()
+if "[[plan" in SRC:                       # the public copy has its times filled in already
+    import levels; SRC = levels.fill(SRC)
+TEXT = re.sub(r"\s+", " ", SRC)
 n = 0
 def ok(what, cond):
     global n; n += 1
@@ -76,7 +79,7 @@ ok("how the simulation works", near(F["se_real"], 7.2, 1) and min(model.BASE) >=
 ok("quiz", near(9 / 11, .8, 1))
 m1 = [int(x) for x in re.findall(r"^\| \d+\. .*? \| (\d+) \|$", SRC, re.M)]; heads = [int(x) for x in re.findall(r"^## \d+\. .*? \| (\d+) min$", SRC, re.M)]
 ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 31 and sum(m1[4:]) == 39)
-says("about 31 minutes, then about 39", "**31**", "**39**", "sitting 2 (39 minutes)")
+says("about 31 minutes, then about 39", "**31**", "**39**", "sitting 2 (about 39 minutes)")
 # the pills: temperature, two standard errors, the exact tests, planning
 Q = d["temps"]; w = {T: [t[1] ** (1 / T) for t in d["tokens"]] for T in (.5, 1, 2)}
 ok("Figure 1.6: three temperatures", all(near(a, b, 3) for T in w for a, b in zip([x / sum(w[T]) for x in w[T]], Q[f"{T:g}"])) and near(sum(w[2]), 1.665, 3) and near(.8 ** .5, .894, 3) and near(100 * Q["2"][0], 54, 0))
@@ -92,7 +95,7 @@ ok("planning", math.ceil(need(10)) == 386 and math.ceil(need(5)) in (1542, 1543)
 PAGE = (HERE / "video").exists()   # the public copy has no builder and no video scripts
 if PAGE:
     import levels
-    M = levels.minutes(SRC); ok("the switch: 70 minutes of main text", M["main"] == 70 and M["main"] < M["guided"] < M["all"]); print("routes, in minutes:", M)
+    ok("no time is typed by hand", RAW != SRC and not levels.check_times(RAW))
 ids = re.findall(r"^:{3,} (?:pill \w+|fig|video|cell|widget|term \S*|ref|more) ?([\w-]+)", SRC, re.M)
 figs = re.findall(r"^\*\*Figure 1\.(\d+)\*\*", SRC, re.M); vids = re.findall(r"^\*\*Video 1\.(\d+)\*\*", SRC, re.M)
 ok("figures and videos are numbered in reading order", figs == [str(i) for i in range(1, 19)] and vids == [str(i) for i in range(13)])
