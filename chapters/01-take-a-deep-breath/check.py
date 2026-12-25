@@ -124,6 +124,32 @@ dA = _pmf(model.BASE); dB = _pmf([sum(model.BASE) / 40] * 40); big = [(b - a, dA
 ok("what you hear, and what you don't", round(1000 * pb / 5) * 5 == 195 and near(2.5 * sum(g * v for g, v in big) / pb, 14.5, 1)); says("about 195 of the 1,000", "gain is 14.5 points", "Ask the 805")
 ok("the same questions, or new ones", near(_sd(dA), 10.2, 1) and near(_sd(dB), 11.0, 1)); says("10.2 points under plan A and by 11.0 under plan B")
 ok("three ideas, one budget", near(math.sqrt(.48 / 200), .049, 3) and near(math.sqrt(.48 / 300), .040, 3) and 9 > 2 * 4.0)
+# the harder challenges: every result is read from the chapter, so that text and data cannot differ
+HARD = {m[1]: m[0] for m in re.finditer(r"^:::: pill hard (\w+) .*?^::::$", SRC, re.M | re.S)}
+ok("nine harder challenges, one in every stop, each with a full solution", len(HARD) == 9 and all(h.count("::: solution Solution") == 1 for h in HARD.values()) and all(e.count("\n:::: pill hard ") == 1 for e in re.split(r"^::::: stop ", SRC, flags=re.M)[:9]))
+ints = lambda t: [int(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+", t)]; line = lambda k, start: ints(re.search(rf"^{start}(.*)$", HARD[k], re.M)[1])
+def sdv(a): m = sum(a) / len(a); return math.sqrt(sum((x - m) ** 2 for x in a) / (len(a) - 1))
+avg = lambda a: sum(a) / len(a)
+lo = [ints(x) for x in re.search(r"Four lowest teams \| (.*?) \| (.*?) \|", HARD["teams"]).groups()]; hi = [ints(x) for x in re.search(r"Other eight teams \| (.*?) \| (.*?) \|", HARD["teams"]).groups()]; jan = lo[0] + hi[0]; p_ = avg(jan) / 40
+ok("teams", len(jan) == 12 and max(lo[0]) < min(hi[0]) and avg(lo[0]) == 21 and avg(lo[1]) == avg(hi[1]) == 24.25 and near(avg(jan), 24.3, 1) and near(p_, .61, 2) and near(40 * p_ * (1 - p_), 9.5, 1) and near(sdv(jan) ** 2, 8.4, 1) and near(math.sqrt(9.5 * 3 / 8), 1.9, 1) and near(math.sqrt(9.5 * 3 / 8) / .4, 4.7, 1))
+v = [x / 10 for x in ints(re.search(r"```text\n(.*?)```", HARD["votes"], re.S)[1])]; mj = [q ** 3 + 3 * q * q * (1 - q) for q in v]
+ok("votes", len(v) == 20 and near(sum(v), 13.7, 6) and near(math.sqrt(sum(q * (1 - q) for q in v)), 1.3, 1) and near(math.sqrt(20 * .685 * .315), 2.1, 1) and near(sum(mj), 13.9, 1) and near(sum(mj) - sum(v), .2, 1) and sum(q in (0, 1) for q in v) == 10 and near(.512 + 3 * .64 * .2, .90, 2) and near(.008 + 3 * .04 * .8, .10, 2))
+t1, t2 = ints(re.search(r"Ana: right\*\* \| (.*)", HARD["markers"])[1]), ints(re.search(r"Ana: wrong\*\* \| (.*)", HARD["markers"])[1]); up, dn = t2[0], t1[1]; s1, s2 = 100 * math.sqrt(up + dn - (up - dn) ** 2 / 40) / 40, 100 * math.sqrt(2 * .65 * .35 / 60)
+ok("markers", sum(t1 + t2) == 40 and sum(t1) == 22 and t1[0] + t2[0] == 28 and (up, dn) == (7, 1) and near(s1, 6.7, 1) and near(s2, 8.7, 1) and near(math.hypot(s1, s2), 11.0, 1) and (33 + 45) / 120 == .65)
+old, new = [[int(c) for c in re.sub(r"\s", "", re.search(rf"{w} version\n([01 \n]+)", HARD["pairs"])[1])] for w in ("Old", "New")]; both = [(a, b) for a, b in zip(old, new)]
+ok("pairs", len(old) == len(new) == 60 and [both.count(k) for k in ((1, 1), (0, 0), (0, 1), (1, 0))] == [34, 15, 9, 2] and (sum(old), sum(new)) == (36, 43) and near(100 * math.sqrt(2 * .658 * .342 / 60), 8.7, 1) and near(11.667 / 8.66, 1.3, 1) and near(100 * math.sqrt(11 - 49 / 60) / 60, 5.3, 1) and near(11.667 / 5.32, 2.2, 1) and near(2 * sum(C(11, k) for k in range(3)) / 2048, .065, 3))
+ob, nb = line("branches", r"\| Old, right of 25 "), line("branches", r"\| New, right of 25 "); df = [b - a for a, b in zip(ob[:8], nb[:8])]
+ok("branches", ob[8:] == [sum(ob[:8]), 200] and nb[8:] == [sum(nb[:8]), 200] and df == [12, 9, -1, 2, -2, 1, 0, 1] and max(nb[:8]) <= 25 and sum(map(abs, df)) == 28 and sum(abs(sum(a * b for a, b in zip(q, df))) >= 22 for q in itertools.product((1, -1), repeat=8)) == 64 and near(pval(142, 120, 200), .03, 2) and sorted(ob[:8])[:2] == [10, 12])
+oe, ne = line("pounds", "Old "), line("pounds", "New "); al = oe + ne; med = lambda a: (sorted(a)[4] + sorted(a)[5]) / 2; kA = kM = 0; rk = sorted(al)
+for idx in itertools.combinations(range(20), 10):
+    x = [rk[i] for i in idx]; kA += abs(sum(al) - 2 * sum(x)) >= 5; I_ = set(idx); y = [rk[i] for i in range(20) if i not in I_]; kM += abs(x[4] + x[5] - y[4] - y[5]) >= 15
+ok("pounds", (avg(oe), avg(ne), med(oe), med(ne)) == (14, 14.5, 13.5, 6) and kA == C(20, 10) == 184756 and near(kM / 184756, .012, 3) and sorted(ne)[8] <= min(oe))
+oc, nc = line("clusters", "Old "), line("clusters", "New "); dc = [b - a for a, b in zip(oc, nc)]
+ok("clusters", (sum(oc), sum(nc)) == (72, 87) and dc == [0, 1, 0, -1, 0, 1, 7, 7, 0, -1, 1, 0] and near(100 * math.sqrt((.24 + .725 * .275) / 120), 6.1, 1) and near(sdv(dc), 2.77, 2) and near(sdv(dc) / math.sqrt(12), .80, 2) and near(12.5 - 2 * 7.99, -3.5, 1) and near(12.5 + 2 * 7.99, 28.5, 1))
+ga = [float(x.replace("−", "-")) for x in re.findall(r"[−]?\d+\.\d", re.search(r"```text\n(.*?)```", HARD["shrink"], re.S)[1])]; vg = sdv(ga) ** 2; kp = 1 - 6.25 / vg
+ok("shrink", len(ga) == 10 and near(vg, 13.7, 1) and near(vg - 6.25, 7.5, 1) and near(7.5 / 13.7, .55, 2) and avg(ga) == 2.75 and near(2.75 + kp * 6.25, 6.2, 1) and near(2.75 + kp * 3.75, 4.8, 1) and near(2.75 - kp * 5.75, -.4, 1) and near(Z.inv_cdf(.9975), 2.81, 2) and [g > 2.81 * 2.5 for g in ga].count(True) == 1)
+va = .36 * (.09 / 300 + .94 * .06 / 100), .16 * (.25 / 100 + .57 * .43 / 300)
+ok("mix", 270 + 50 == 320 and 94 + 171 == 265 and near(.6 * 90 + .4 * 50, 74, 6) and near(.6 * 94 + .4 * 57, 79.2, 6) and near(va[0], .00031, 5) and near(va[1], .00053, 5) and near(100 * math.sqrt(sum(va)), 2.9, 1) and near(5.2 / 2.9, 1.8, 1) and .45 < .0004 / sum(va) < .5)
 def flags(d_): return 400 * sum(d_[a] * d_[b] for a in range(41) for b in range(a + 1, 41) if pval(b, a, 40) < .05)
 ok("the shuffle test is over-cautious on 40 questions", flags(dA) < flags(dB) < 10 and round(400 * PG["0.0|40|1"]["flag"]) == 1); says("Only 1 of the 400 passes", "you might expect about 10")
 ok("a gain of 14.75 points is about 6 of 40, and its error bar 3 to 8", [round(.4 * g) for g in (8, 14.75, 21)] == [3, 6, 8]); says("as few as 3")

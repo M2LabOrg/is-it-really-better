@@ -118,7 +118,7 @@ Maya's puzzle may not be yours. Think of a claim you have heard, about anything:
 
 ### What you will learn
 
-You have probably been in Maya's position. Some new wording, a new model or a new setting looks better the first time you try it, and you have to decide whether to keep it. This chapter gives you a way to decide. It assumes nothing about AI or statistics beyond averages and percentages. If you already know some statistics, look for the pill marked *Challenge* near the end of each stop. They are harder questions, of the kind that come up at work, and each has a full solution.
+You have probably been in Maya's position. Some new wording, a new model or a new setting looks better the first time you try it, and you have to decide whether to keep it. This chapter gives you a way to decide. It assumes nothing about AI or statistics beyond averages and percentages. If you already know some statistics, look for two pills near the end of each stop. *Challenge* asks a question of the kind that comes up at work. *Harder challenge* gives you a result to work on, and is meant for readers who analyse data. Both have full solutions, and no later section depends on them.
 
 ::: key Learning outcomes
 By the end of this chapter you should be able to:
@@ -164,6 +164,36 @@ Suppose that 1,000 shop owners try the four words, once each, on 40 sums like Ma
 **3. What to ask.** Ask the 805 who said nothing, if you can find them. If you cannot, ask one of the 195 to run the test again and to tell you the result whatever it is. Reading more stories does not help, because they all passed through the same filter.
 
 **The common slip.** Trusting a claim more because many people report it. A hundred honest reports can all be selected in the same way. Statisticians call this *selection bias*, and in published research it is called *publication bias*.
+:::
+::::
+
+:::: pill hard teams The four weakest teams | 6 min
+Twelve teams use the same assistant. In January each team ran its own test of 40 questions. The four teams with the lowest scores were given a new instruction, and in February everybody ran a test again.
+
+| Right out of 40 | January | February |
+|---|---|---|
+| Four lowest teams | 20, 21, 21, 22 | 24, 22, 26, 25 |
+| Other eight teams | 24, 24, 25, 25, 26, 27, 28, 29 | 23, 26, 22, 25, 27, 24, 21, 26 |
+
+The report says: "The new instruction raised the four weakest teams from 21 to 24.25, a gain of 8 points. The others fell."
+
+1. How much should twelve teams differ by chance alone, if they were all equally good? Compare that with January.
+2. What would you expect the four teams to score in February with no new instruction?
+3. What does February say about the instruction?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The spread in January.** The twelve scores average 24.3, so the success rate is about 0.61. For equally good teams the variance of a score is $40\times0.61\times0.39=9.5$. The variance of the January scores is 8.4. Chance alone explains all the difference between the teams.
+
+**2. The forecast.** If the teams are equally good, the best forecast for any of them is the average of all twelve, about 24.3. The four were chosen *because* their scores were low. The same choice would have made them "improve" by about 3 answers without any help. This is called *regression to the mean*.
+
+**3. February.** The four average 24.25, and so do the other eight. The estimate of what the instruction does is zero. It is not a precise estimate: the standard error of that difference is $\sqrt{9.5\times(1/4+1/8)}=1.9$ answers, or 4.7 points. An effect of a few points in either direction is still possible.
+
+**A better plan.** Choose the four teams at random, or give the instruction to half of the weakest teams and compare them with the other half.
+
+**The common slip.** Comparing a group with its own past when the group was chosen for its past.
 :::
 ::::
 
@@ -374,6 +404,36 @@ You are choosing between two assistants for a team. On a test of 40 questions, b
 :::
 ::::
 
+:::: pill hard votes Would a vote of three help? | 6 min
+An assistant answers 20 yes-or-no questions. Each question was asked ten times. Here is how many of the ten answers were right, question by question.
+
+```text
+10 10 10 10 10 10 10 10  9  9
+ 8  8  7  6  4  3  2  1  0  0
+```
+
+1. What score do you expect on one run of the 20 questions, and by how much does it move from run to run? Compare your answer with the formula that knows only the average success rate $p$, $\sqrt{20\,p(1-p)}$.
+2. A colleague proposes to ask every question three times and keep the majority answer. What score do you expect then?
+3. Which questions gain from the vote, and which lose?
+
+::: workspace
+:::
+
+::: solution Solution
+Use the share of right answers in each row as an estimate of $p_i$, the probability of a right answer to question $i$.
+
+**1. One run.** There are 137 right answers in 200, so $p=0.685$ and the expected score is 13.7 of 20. The movement is $\sqrt{\sum_i p_i(1-p_i)}=1.3$ answers. The formula with the average gives $\sqrt{20\times0.685\times0.315}=2.1$. It is too large because it treats all questions as equally hard. Here ten of them always give the same result, and add no movement at all.
+
+**2. The vote.** A majority of three is right with probability $p_i^3+3p_i^2(1-p_i)$. Added up over the questions, that gives 13.9. The vote triples the cost, and gains 0.2 of an answer.
+
+**3. Winners and losers.** The vote helps when $p_i$ is above one half (0.8 becomes 0.90), and harms when it is below (0.2 becomes 0.10). The two nearly cancel here. Voting removes chance, and it makes a steady mistake steadier.
+
+**How far to trust this.** Ten answers give only a rough $p_i$, and the sum assumes that the three answers are independent. The direction of the argument does not depend on either.
+
+**The common slip.** Expecting a vote to repair the questions on which the assistant is usually wrong.
+:::
+::::
+
 ::::: stop answers How an assistant answers
 - An assistant writes its answer one token at a time, and picks each token by chance.
 - Each question has a probability of a right answer. Asking again does not change it.
@@ -566,6 +626,32 @@ You have a list of 1,000 questions, and time to collect 80 answers. You want to 
 :::
 ::::
 
+:::: pill hard markers Two markers | 6 min
+Ana marked the old version of an assistant: 33 of 60 answers right. Ben marked the new version on the same questions: 45 of 60 right. Before anybody announced a gain of 20 points, both of them marked the same 40 answers, without seeing each other's marks.
+
+| The same 40 answers | Ben: right | Ben: wrong |
+|---|---|---|
+| **Ana: right** | 21 | 1 |
+| **Ana: wrong** | 7 | 11 |
+
+1. By how many points is Ben more generous than Ana?
+2. What is your best estimate of the gain, and its standard error?
+3. The team offers to double both runs, with the same markers. Would that help?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The markers.** Ben said "right" 28 times and Ana 22 times, on identical answers. The difference is $6\div40=15$ points. It comes entirely from the 8 answers on which they disagree, 7 one way and 1 the other. For two results on the same items, the standard error of the difference is $100\times\sqrt{(7+1)-(7-1)^2\div40}\div40=6.7$ points.
+
+**2. The gain.** The corrected gain is $20-15=5$ points. Both numbers are uncertain. With an average success rate of 0.65, the standard error of the 20 points is $100\times\sqrt{2\times0.65\times0.35\div60}=8.7$ points. Together that makes $\sqrt{8.7^2+6.7^2}=11.0$ points. The evidence for an improvement is gone, and so is any evidence against one. The correction assumes that Ben is as generous with the new version as he was with these 40 answers.
+
+**3. More of the same.** No. A longer test makes the 8.7 smaller and leaves the 15 points of bias where they are. It would be better for both markers to mark answers from both versions, mixed together, without knowing which version wrote them.
+
+**The common slip.** Adding the bias correction and keeping the old standard error, as if the correction were known exactly.
+:::
+::::
+
 ::::: stop again Run it again
 - Repeat a test and change nothing, and you see how far the score moves by itself.
 - A gain is the new success rate minus the old one, in points. On 40 questions, one more right answer adds 2.5 points.
@@ -730,6 +816,37 @@ Your organisation answers questions from the public. A supplier writes: "Our new
 :::
 ::::
 
+:::: pill hard pairs The answer to every question | 6 min
+Both runs of a comparison used the same 60 questions, and here is the result for each question, in the same order (1 is right, 0 is wrong).
+
+```text
+Old version
+1000101001 1010010101 0111110011
+0011000110 1110111100 1111110111
+
+New version
+1000110001 1011110101 0011111111
+0011110110 1111111110 1111110111
+```
+
+1. Find the standard error of the gain from the totals, with the average of the two success rates as $p$. How many standard errors is the gain?
+2. Now line up the two runs, and count the questions that changed. Is the standard error from question 1 too large or too small?
+3. If a change does nothing, each question that changed is equally likely to have gone either way. Use this to find an exact p-value. What do you conclude?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The totals only.** The old version has 36 right and the new one 43, a gain of 11.7 points. With $p=79\div120=0.658$ the standard error is $100\times\sqrt{2\times0.658\times0.342\div60}=8.7$ points. The gain is 1.3 standard errors.
+
+**2. Question by question.** On 34 questions both are right, and on 15 both are wrong. Nine went from wrong to right, and two from right to wrong. Only those 11 carry information about the change. The standard error of the paired gain is $100\times\sqrt{(9+2)-(9-2)^2\div60}\div60=5.3$ points, so the gain is 2.2 standard errors. The 8.7 was too large, because it counted the difference between easy and hard questions as if it were chance.
+
+**3. The exact answer.** Count the ways in which 11 fair coins fall 9 to 2 or more unevenly: $2\times(1+11+55)\div2048=0.065$. The rule of two standard errors is only approximate, and with 11 changed questions the two disagree. The honest summary is "a promising result, on the edge of what chance does". It is a good reason to run a longer test, and to line it up question by question.
+
+**The common slip.** Reporting whichever of the three numbers looks best. Choose the method before you see the results. When the questions are the same, choose the paired one. It is the subject of Chapter 3.
+:::
+::::
+
 ::::: stop chance How big can chance be?
 - The standard error is the typical distance between a score and its true value.
 - On 40 questions, chance alone typically moves a gain by about 11 points.
@@ -878,6 +995,36 @@ A company tests 100 changes to its AI assistant in a year. Suppose that 10 of th
 **Meaning.** On average 12.5 changes pass the long tests, and more than a third of them do nothing. With short tests it is more than two thirds. Nobody has cheated, and every one of them has a p-value below 0.05.
 
 **The common slip.** Reading a p-value below 0.05 as "there is less than a 5% chance that this change is useless". The 5% describes what useless changes do. To say how likely a change is to be useless, you also need to know how many of the ideas you test are good ones, and how well your test detects them.
+:::
+::::
+
+:::: pill hard branches What should you shuffle? | 6 min
+Eight branches of a company each tried two versions of an assistant, with 25 questions for each version.
+
+| Branch | A | B | C | D | E | F | G | H | All |
+|---|---|---|---|---|---|---|---|---|---|
+| Old, right of 25 | 10 | 12 | 17 | 16 | 18 | 16 | 15 | 16 | 120 of 200 |
+| New, right of 25 | 22 | 21 | 16 | 18 | 16 | 17 | 15 | 17 | 142 of 200 |
+
+An analyst put all 400 answers on cards, shuffled them as Maya did, and reports a p-value of 0.03.
+
+1. Look at the branches one by one. What do you notice?
+2. If the change did nothing in any branch, "old" and "new" could be swapped inside each branch. There are $2^8=256$ ways to do that. In how many is the total difference 22 or more, in either direction?
+3. The company has 300 branches. Which p-value speaks about them?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The differences.** They are +12, +9, −1, +2, −2, +1, 0 and +1. Two branches make 21 of the 22 extra right answers. In the other six nothing much happened.
+
+**2. Swapping inside branches.** Without their signs, the differences add up to 28. The total stays at 22 or more when those that point the other way add up to 3 or less. From 1, 1, 1, 2 and 2 you can choose such a set in 16 ways, counting the empty one. Branch G has a difference of 0 and can be swapped freely, which makes 32. The other direction makes 64. The p-value is $64\div256=0.25$.
+
+**3. Which one?** The 0.25. The analyst's shuffle treats 400 answers as 400 separate pieces of evidence about the company. For a statement about branches there are only eight pieces, and they disagree. The 0.03 answers a narrower question: could chance in single answers have made this gap, in these eight branches?
+
+**What to do next.** Find out what A and B have in common. They had the lowest scores to begin with, so perhaps the change helps only where the assistant was weak. Perhaps those two branches had an unusual month. New data from other weak branches would tell you.
+
+**The common slip.** Shuffling the smallest thing you can count. Shuffle the units that you want to speak about.
 :::
 ::::
 
@@ -1119,6 +1266,34 @@ Tom tests a change that does nothing. Each evening he runs his 40 questions once
 :::
 ::::
 
+:::: pill hard pounds Average or median? | 6 min
+This time the result is not right or wrong, but the size of a mistake. An assistant estimated the cost of ten repairs with the old instruction, and of ten other repairs with a new one. Here is how far each estimate was from the final bill, in pounds.
+
+```text
+Old   14  9 12 20 16 11 18 13 17 10
+New    4  6  3  8  5  7  2  9  6 95
+```
+
+1. Change `shuffle_test` from Cell 3 so that it compares any two lists of numbers, first by their averages and then by their medians. What are the two p-values?
+2. Explain in words why they are so different.
+3. Which one would you report?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The two tests.** The averages are £14.00 and £14.50, a gap of 50p, with a p-value of 1.00. The medians are £13.50 and £6.00, a gap of £7.50, with a p-value of 0.012. These come from all 184,756 ways of dealing the twenty numbers into two piles of ten. With 2,000 shuffles you should be close.
+
+**2. Why.** Nine of the ten new estimates are at least as close as the best of the old ones. The tenth is £95 out. That single number decides the average, and in every shuffle the pile that receives it has the larger average, by at least 50p. The median hardly notices it.
+
+**3. Which to report.** The two answer different questions. "Is a typical estimate closer?" is about the median, and the answer is probably yes. "What will the mistakes cost us over a year?" is about the average, and one mistake of £95 undoes all the improvement. Report both, say which one you had chosen beforehand, and read the £95 case before anybody switches. If it can happen again, it matters more than either p-value.
+
+**In code.** Replace the line that works out the gap by one that takes the measure as an argument, such as `statistics.mean` or `statistics.median` in Python, and `mean` or `median` in R. Nothing else in the test changes, and that is the strength of a shuffle test.
+
+**The common slip.** Removing the £95 as an "outlier" because it spoils the result.
+:::
+::::
+
 ::::: stop code The test in code
 - A few lines of Python or R deal the cards 2,000 times in a moment.
 - Both languages give a p-value of 0.26 for Maya's evening.
@@ -1307,6 +1482,37 @@ One caution. These are the same 40 questions, asked ten times. The answers tell 
 :::
 ::::
 
+:::: pill hard clusters Whose error bar is right? | 6 min
+A team tested two versions of an assistant on the same 12 questions, ten runs each. Here are the right answers out of ten.
+
+```text
+No.   1  2  3  4  5  6  7  8  9 10 11 12
+Old   9  8 10  7  6  9  3  2  5  8  4  1
+New   9  9 10  6  6 10 10  9  5  7  5  1
+```
+
+The report says: "72 of 120 against 87 of 120, a gain of 12.5 points, with an error bar from 1 to 24. The new version is better."
+
+1. How did the team get its error bar?
+2. Work out the difference for each question, and make an error bar from those 12 numbers: their average, plus or minus two standard errors. What changes?
+3. Which error bar would you use to decide about next month's questions?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The team's error bar.** They treated the 120 answers of each version as separate: $100\times\sqrt{(0.6\times0.4+0.725\times0.275)\div120}=6.1$ points, and two of those on either side of 12.5.
+
+**2. One number per question.** The differences are 0, 1, 0, −1, 0, 1, 7, 7, 0, −1, 1 and 0, out of ten. Their average is 1.25, which is the same 12.5 points. Their standard deviation is 2.77, so the standard error is $2.77\div\sqrt{12}=0.80$ of an answer in ten, or 8.0 points. The error bar now runs from about −3.5 to 28.5, and includes zero. With only 12 numbers it should be a little wider still.
+
+**3. Which one?** The second. Next month brings new questions, and this test has seen only 12. Ten runs tell you a great deal about each of the 12, and nothing about a thirteenth. A bootstrap should therefore draw whole questions from the bag, each with all its runs.
+
+**What the numbers also say.** Questions 7 and 8 make 14 of the 15 extra right answers. The useful finding may be "the new version can do one kind of question that the old one could not". Look at what the two have in common, and write more of that kind.
+
+**The common slip.** Calling this "a test on 240 answers". It is a test on 12 questions.
+:::
+::::
+
 ::::: stop works An idea that works | 8
 - "Step by step" gained 14.75 points, on 400 answers from each version.
 - An error bar shows where the true gain could reasonably be. This one runs from 8 to 21, clear of zero.
@@ -1426,6 +1632,34 @@ Every number on the slide is correct. What are the three most important things t
 **What you might propose.** Test the winner and the original once more, on new questions, with the number of runs fixed in advance. If the gain holds, switch. It delays the decision a little, and it may save everybody from switching to something that is no better.
 
 **The common slip.** Dismissing the result. The best of 30 may well be a real improvement. The slide does not yet show it.
+:::
+::::
+
+:::: pill hard shrink Ten gains on one page | 6 min
+A team tested ten ideas, each against its own fresh run of the present version. Every gain has a standard error of 2.5 points. These are the ten gains, in points.
+
+```text
+9.0   6.5   6.0   4.0   3.0
+2.0   1.0   0.0  −1.0  −3.0
+```
+
+1. If none of the ideas did anything, how large would the variance of the ten gains be? How large is it?
+2. A strict rule for ten tests asks for a p-value below $0.05\div10$, which is a gain of about 2.8 standard errors. Which ideas pass?
+3. The best idea gained 9 points. What gain would you forecast for it in a second test?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The variance.** With no effects at all, the gains would vary by chance only, with a variance of about $2.5^2=6.25$. The variance of the ten gains is 13.7. So about $13.7-6.25=7.5$ is left for real differences between the ideas. With ten gains this is a rough figure.
+
+**2. The strict rule.** The limit is $2.81\times2.5=7.0$ points, so only the first idea passes. The rule controls the risk of even one false alarm among the ten. It does not say that the other nine do nothing, and part 1 suggests that some of them do something.
+
+**3. The forecast.** About $7.5\div13.7=55\%$ of the variation is real. So keep 55% of the distance from the average gain, which is 2.75 points: $2.75+0.55\times(9-2.75)=6.2$ points. This is called *shrinkage*. The best of ten is usually both good and helped by chance, and the forecast removes the part that chance probably added. By the same sum, the second idea is worth about 4.8 points and the last about −0.4.
+
+**What to do.** Run the first two or three again on new questions. Plan the test for a gain of about 6 points and not for 9, or it will be too small.
+
+**The common slip.** Putting 9 points in the business case. A forecast of 6 is less exciting, and it is more likely to be kept.
 :::
 ::::
 
@@ -1553,6 +1787,44 @@ Plan B is more precise for the same money, because one set of answers from the p
 **3. Test the winner again.** The team picked the best of three, and the best of several gains is usually partly chance. It should run the winner and the present version once more, on new questions, and announce the gain from that run.
 
 **The common slip.** Announcing the 9 points because they are more than two standard errors from zero. That rule was made for one comparison, chosen before anybody saw the results.
+:::
+::::
+
+:::: pill hard mix Better at everything, and worse overall | 6 min
+A company compares January, with the old version, and March, with the new one.
+
+| | Simple questions | Difficult questions | All |
+|---|---|---|---|
+| January, old | 270 of 300 (90%) | 50 of 100 (50%) | 320 of 400 (80%) |
+| March, new | 94 of 100 (94%) | 171 of 300 (57%) | 265 of 400 (66%) |
+
+One manager says: "It fell by 14 points. Switch it back." Another says: "It is better at both kinds of question."
+
+1. How can both be right about the figures?
+2. In a normal month, 60% of the questions are simple. Estimate the gain for a normal month, and its standard error.
+3. You can pay for 200 more answers. Where would you spend them, and what would you recommend today?
+
+::: workspace
+:::
+
+::: solution Solution
+**1. The mixture.** In January three quarters of the questions were simple, and in March only one quarter. The total compares two different sets of questions, so it mostly measures how the questions changed. This is known as *Simpson's paradox*.
+
+**2. A normal month.** Weight each kind by its normal share.
+
+- Old: $0.6\times90+0.4\times50=74$.
+- New: $0.6\times94+0.4\times57=79.2$.
+
+The gain is 5.2 points. For the standard error, add up the four variances, each multiplied by the square of its weight:
+
+- Simple questions: $0.6^2\times(0.9\times0.1\div300+0.94\times0.06\div100)=0.00031$.
+- Difficult questions: $0.4^2\times(0.5\times0.5\div100+0.57\times0.43\div300)=0.00053$.
+
+The square root of the sum is 0.029, or 2.9 points. The gain is 1.8 standard errors.
+
+**3. The next 200 answers.** Almost half of the variance comes from one cell of the table: the old version on 100 difficult questions. Spend most of the money there, and give both versions the same new questions. Today, keep the new version. The evidence leans its way, and nothing supports switching back. The weighting assumes that the "difficult" questions of March were as difficult as those of January, so read a sample of both.
+
+**The common slip.** Comparing totals from two periods without asking whether the questions were the same.
 :::
 ::::
 
