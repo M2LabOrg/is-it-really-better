@@ -140,7 +140,7 @@ for _ in range(4000):
     peek += hit; once += now
 ok("stopping when it looks good", round(peek / 40) == 11 and round(once / 40) == 3); says("About 11 in 100 announced", "it was about 3 in 100")
 ok("is it worth paying for", [round(40 * g / 100 / 3 * 30) for g in (8, 14.75, 21)] == [32, 59, 84] and near(35 / (5.9 * 30), .2, 1)); says("| £59 | £24 |", "| £32 | −£3 |", "| £84 | £49 |")
-ok("read this slide", near(pval(93, 82, 100), .03, 2) and near(1 - .95 ** 30, .79, 2)); says("(p = 0.03)", "0.95^{30}=79")
+ok("read this slide", near(pval(93, 82, 100), .03, 2) and near(1 - .95 ** 30, .79, 2) and near(1 - .975 ** 30, .53, 2)); says("(p = 0.03)", "0.95^{30}=79\\%$. For an apparent improvement, as on this slide, it would be $1-0.975^{30}=53")
 PAGE = (HERE / "video").exists()   # the public copy has no builder and no video scripts
 if PAGE:
     import levels
