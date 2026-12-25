@@ -4,17 +4,39 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 
 # Chapter 1. Does "take a deep breath" make AI smarter?
 
-::::: start How would you like to find out why?
-Maya adds these four words to the instructions of her shop's AI assistant. She gives it 40 sums, with the words and without them. This is how many it gets right.
-
-::: widget scores
-:::
-
-[[ways]]
+::::: start How would you like to start?
+People say that four extra words make AI better at maths. A shop owner called Maya tried them, and got two different answers.
 
 ::: video ch01-v0
 **Video 1.0** Welcome to Chapter 1 (about 30 seconds, captions available). A presenter introduces Maya's puzzle and what you will be able to do by the end of the chapter. The presenter is an AI avatar made with Google Vids, and everything said is also in Section 1.
 :::
+
+**In this chapter:** why AI answers change, standard error, the shuffle test, p-values and error bars.
+
+::: open meet Meet Maya.
+She sells refurbished bicycles. On her website, an AI assistant works out prices for her customers.
+:::
+
+::: open wrong Sometimes it gets a price wrong.
+A customer is told £216 for a bicycle that costs £204. They buy one somewhere else, and Maya loses the sale.
+:::
+
+::: open words Then she reads about four words.
+Add "Take a deep breath" to the assistant's instructions, people say, and it gets better at maths. So she tests it on 40 sums, without the words and with them.
+:::
+
+::: open scores In the evening the words win. In the morning they lose.
+Nothing changed overnight. So do the four words help, or not?
+:::
+
+::: learn What you will learn
+- Why AI answers change :: How an assistant picks its words, and why the same question can get a different answer. :: Tokens, sampling, temperature
+- How big a gain chance can make :: One short formula, worked through with Maya's numbers. :: Standard error
+- How to tell a real gain from chance :: A test you can do with a pack of cards, and then in a few lines of Python or R. :: Shuffle (permutation) test, p-value, error bar
+! What you need :: averages and percentages. No statistics or code before you start.
+:::
+
+[[ways]]
 :::::
 
 ::: budget
@@ -58,7 +80,7 @@ Maya's bicycle shop has an AI assistant on its website that does sums for custom
 A gain is counted in percentage points, or points for short: from 21 to 27 of 40 is from 52.5% to 67.5%, which is 15 points. Nothing changed overnight. The assistant is **stochastic**: chance plays a part in every answer, so a score is one draw from a distribution. The chapter asks how large a gain chance alone can produce, and answers it with a standard error, a shuffle test (also called a permutation test) and an error bar.
 :::
 
-Maya sells refurbished bicycles from a small shop and its website. An **AI assistant**, a program that you write to in ordinary words and that writes back, answers her customers' everyday sums on the website: what is 15% off £240, and what do two tyres and a pump come to?
+Here is the whole story, one step at a time. Maya sells refurbished bicycles from a small shop and its website. An **AI assistant**, a program that you write to in ordinary words and that writes back, answers her customers' everyday sums on the website: what is 15% off £240, and what do two tyres and a pump come to?
 
 One evening Maya reads that four extra words, "Take a deep breath", make AI better at maths. She decides to find out. She has a test of 40 sums, and she knows the correct answer to each one. She gives all 40 to her assistant, and it gets 21 of them right. Then she adds the four words to the assistant's instructions and gives it the same 40 sums again. This time it gets 27 right. Maya is delighted.
 
