@@ -12,7 +12,7 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 :::
 
 ::: budget
-**Nine short stops, one on screen at a time.** Each one ends with a recap and one quick question, and adds something to Maya's shop. Stop whenever you like, because your place is kept. If you prefer one long page, use *Show all on one page* above.
+**Nine short stops, one on screen at a time.** Each one ends with a recap and one quick question, and adds something to Maya's shop. Stop whenever you like, because your place is kept. If you prefer one long page, use *Show the whole chapter* above.
 
 **Two sittings of main text: about 34 minutes, then about 40.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
 
@@ -1885,7 +1885,7 @@ Finally, check yourself against the learning outcomes.
 :::::
 
 ::::: endings How does your story end?
-You have made your choices, and the shop has lived with them. One page is waiting for you.
+You have made your choices, and the shop has lived with them. One ending is waiting for you.
 
 :::: ending 91 monday=again
 # One year later
