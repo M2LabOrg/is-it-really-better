@@ -28,22 +28,22 @@ Every chapter answers a question you might actually have, teaches part of how LL
 1. [Does "take a deep breath" make AI smarter?](https://www.m2lab.io/books/is-it-really-better/01-take-a-deep-breath/) · notebooks: [Python](chapters/01-take-a-deep-breath/chapter.ipynb), [R](chapters/01-take-a-deep-breath/chapter-r.ipynb) · <a href="https://colab.research.google.com/github/M2LabOrg/is-it-really-better/blob/main/chapters/01-take-a-deep-breath/chapter.ipynb"><img alt="Open chapter 1 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" align="center"></a>
 2. Why did it answer differently this time? *(coming soon)*
 3. Which chatbot should I trust with my money questions? *(coming soon)*
+4. Can you tell when AI is making it up? *(coming soon)*
 
 **Part B. Building an assistant**
 
-4. An agent in 40 lines: a weekend-trip planner *(coming soon)*
-5. Prompt, model, tools or memory: what actually made it better? *(coming soon)*
-6. How many test runs can I afford? *(coming soon)*
+5. An agent in 40 lines: a weekend-trip planner *(coming soon)*
+6. Can AI answer from my own documents? *(coming soon)*
+7. Is the cheaper model good enough? *(coming soon)*
 
 **Part C. AI that decides about people**
 
-7. Did a human or an AI write this essay? *(coming soon)*
-8. Would the AI shortlist your CV? *(coming soon)*
-9. Can I trust the AI marking the work? *(coming soon)*
+8. Did a human or an AI write this? *(coming soon)*
+9. Would the AI shortlist your CV? *(coming soon)*
+10. Can AI check AI's work? *(coming soon)*
 
 **Part D. Trusting AI out in the world**
 
-10. Is the AI as sure as it sounds? *(coming soon)*
 11. The leaderboard says it is the best. Is it? *(coming soon)*
 12. It got worse after the update. Did it? *(coming soon)*
 
