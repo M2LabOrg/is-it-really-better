@@ -14,15 +14,15 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 ::: budget
 **Nine short stops, one on screen at a time.** Each one ends with a recap and one quick question, and adds something to Maya's shop. Stop whenever you like, because your place is kept. If you prefer one long page, use *Show all on one page* above.
 
-**Two sittings of main text: about 33 minutes, then about 40.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
+**Two sittings of main text: about 34 minutes, then about 40.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
 
 | Sitting 1: why one result can mislead you | minutes |
 |---|---|
-| 1. Introduction and learning outcomes | 8 |
+| 1. Introduction and learning outcomes | 9 |
 | 2. How an AI assistant writes an answer | 8 |
 | 3. Running Maya's comparison again | 8 |
 | 4. How large a gain can chance make? | 9 |
-| **Sitting 1 total** | **33** |
+| **Sitting 1 total** | **34** |
 
 | Sitting 2: telling a real gain from chance | minutes |
 |---|---|
@@ -38,7 +38,19 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 
 # Sitting 1
 
-## 1. Introduction and learning outcomes | 8 min
+## 1. Introduction and learning outcomes | 9 min
+
+::: short
+Maya's online shop has an AI assistant that does sums for customers. She has a test of 40 sums with known answers, and she runs it with and without four extra words in the instructions, "Take a deep breath".
+
+| Right out of 40 | Evening | Morning |
+|---|---|---|
+| Without | 21 | 22 |
+| With | 27 | 20 |
+| Gain | 15 points | −5 points |
+
+Nothing changed overnight. The assistant is **stochastic**: chance plays a part in every answer, so a score is one draw from a distribution. The chapter asks how large a gain chance alone can produce, and answers it with a standard error, a shuffle test (also called a permutation test) and an error bar.
+:::
 
 Maya runs a small online shop that sells refurbished bicycles. An **AI assistant**, a program that you write to in ordinary words and that writes back, answers her customers' everyday sums: what is 15% off £240, and what do two tyres and a pump come to?
 
@@ -50,29 +62,20 @@ The next morning she repeats both tests to show her brother. Without the four wo
 **Figure 1.1** Maya's test, on the evening and again the next morning. *Reading guide:* follow the arrows from the top. The same 40 sums go to the assistant twice, once without the four words and once with them, and Maya counts the right answers. Each strip below has 40 squares, one for each sum. A filled square is a right answer. *To remember it:* the same test on the same assistant gave a different score.
 :::
 
-The sums are the same, the assistant is the same, and so are the four words. So which result should Maya believe? Take her place for a minute. There is no wrong choice here, and you can come back and try the others.
+The sums are the same, the assistant is the same, and so are the four words. So which result should Maya believe? Keep that question in mind. By the end of the chapter you will be able to answer it.
 
-::::: choice first You are Maya. What do you do next?
-You have two results that disagree, and customers are writing to your assistant at this moment.
+### What is at stake in the shop
 
-:::: path keep Keep the four words, and get on with the day
-You leave the four words in. They cost nothing, and the first evening was so promising. A month later your brother asks how much they have helped. You open your notes and find the same two results as before, 15 points up and 5 points down. Customers have been busy, but nobody has been counting. You have been using the words for a month, and you know no more about them than you did on day one.
+Maya wants the right answer because a wrong price costs her something. Take a bicycle that costs £240, with 15% off. The right price is £204, and the assistant sounds equally sure whatever it says.
 
-**What you take with you:** using something is not the same as testing it.
-::::
+::: widget stake
+:::
 
-:::: path again Run the same comparison once more | analyst
-You make a pot of tea and repeat both tests, changing nothing. This time the assistant gets 27 of the 40 sums right *without* the four words, and 24 *with* them. The best score of the first evening has come back, on the wrong side. You now have three comparisons and three different answers.
+Nobody tells her when this happens. The customer who was told £216 simply does not come back.
 
-**What you take with you:** the score moves even when nothing has changed. Section 2 explains why.
-::::
+The 40 sums in Maya's test are hard ones. Suppose that 40 customers a week ask something just as hard. If the first evening is right, the plain assistant tells 19 of them a wrong price, and the four words bring that down to 13. Six fewer customers a week would be told a wrong price. If the next morning is right, the four words make things slightly worse.
 
-:::: path longer Write a longer test first
-You spend the weekend writing 120 more sums, so that you have 160. It is dull work, but it feels like the serious thing to do. Then a doubt creeps in. If 40 sums were too few, how do you know that 160 are enough?
-
-**What you take with you:** a longer test is steadier, and a short formula tells you by how much. You will find it in Section 4, where Maya writes exactly this test.
-::::
-:::::
+So this is not a puzzle about sums. If Maya keeps the four words and they do nothing, she will believe that she has solved a problem that she still has.
 
 ### Why this matters beyond Maya's shop
 
@@ -103,6 +106,15 @@ A system is **stochastic** when chance plays a part, so that the same input can 
 **Figure 1.2** Two kinds of system. *Reading guide:* in each half, the same input goes in three times, and the three outputs are shown on the right. *To remember it:* a calculator repeats itself, and an AI assistant may not.
 :::
 ::::
+
+::::: mycase start Has anyone told you that something "works better"?
+Maya's puzzle may not be yours. Think of a claim you have heard, about anything: a template at work, a study method, an app, a diet. We will come back to it as we go. What you write stays on this device.
+?? How many times has it been tried, as far as you know?
+- Once :: That is where Maya was after her first evening. One good result is a reason to look again.
+- Several times :: That is a better start. Did every try count, or only the ones that people talk about?
+- I don't know :: Most people don't, and few think of asking. It is a good first question.
+=> How many times was it tried, both the old way and the new way?
+:::::
 
 ### What you will learn
 
@@ -147,7 +159,66 @@ Before we start, here is a short preview of where the chapter goes. You can also
 **In the shop.** The sign is up and the lamp is lit. Maya is open for questions.
 :::::
 
+::::: turn first It is nine in the morning. What do you do?
+You are Maya. Last night the four words gave you 27 right answers instead of 21. This morning they gave you 20 instead of 22. The shop is about to open, and customers will soon be asking your assistant for prices.
+
+:::: door keep 11 Leave the four words in, and open the shop
+~ They cost nothing, and last night looked good.
+# Three weeks later
+Mrs Reid comes in with a printed message. "Your assistant told me £216 for this bicycle," she says, "so I bought one somewhere else."
+
+You check the label. The bicycle costs £240 and there is 15% off, which makes £204. The assistant got the sum wrong, and you have lost a sale.
+
+Did the four words cause the mistake, or would it have happened anyway? You open your notes. They still hold only two results, and the two disagree.
+! Customers :: Mrs Reid was told a wrong price and left. Others may have done the same without telling you.
+! Money :: You lost a £204 sale.
+! What you know :: No more than three weeks ago.
+& You left the four words in without another test.
+> Mrs Reid was told £216 for a bicycle that costs £204. This stop shows how a wrong price can appear, even when the assistant usually gets the sum right.
+::::
+
+:::: door again 12 Test again before you open the shop | maya
+~ Give the assistant the same 40 sums, with nothing changed. The shop opens an hour late.
+# An hour later
+You make a pot of tea and run both tests once more. This time the assistant gets 27 of the 40 sums right *without* the four words, and 24 *with* them. Last night's best score has come back, on the wrong side.
+
+You now have three comparisons. The four words won the first one and lost the other two, and you changed nothing in between.
+
+So why do the scores move at all?
+! Customers :: They had to wait an hour, but nobody was told a price that you doubted.
+! Money :: You lost an hour of sales.
+! What you know :: The scores move when nothing has changed. You could not have learnt that from one test.
+& You tested again before you trusted a good result.
+> You ran the same comparison three times and got three different results. This stop shows why the same assistant can give different answers to the same question.
+::::
+
+:::: door ask 13 Ask the assistant one sum, five times
+~ Use exactly the same words each time, and watch what comes back.
+# Five minutes later
+"The bicycle costs £240 and there is 15% off. What do I pay?"
+
+The first answer is £204, which is right. You ask again, and it says £204. Then £216. Then £204, and £204 once more.
+
+You typed the same words five times. Four answers were right and one was wrong, and nothing on the screen tells you why.
+! Customers :: If these had been five customers, one of them would have been told £12 too much.
+! Money :: That customer might have bought the bicycle somewhere else.
+! What you know :: The same question can get a different answer. You don't know yet how often, or why.
+& You asked one sum five times, and saw the answer change.
+> You asked one sum five times. Four answers were £204, and one was £216. This stop shows where the odd one came from.
+::::
+:::::
+
 ## 2. How an AI assistant writes an answer | 8 min
+
+::: short
+At each step a language model gives a probability to every possible next token, and the assistant samples one of them. So each question $i$ has a probability $p_i$ of a right answer, and asking it again is a new draw.
+
+On a test of $n$ questions, the number of right answers $X$ is a sum of independent draws that do not share one probability:
+
+$$E[X]=\sum_i p_i,\qquad \mathrm{Var}(X)=\sum_i p_i(1-p_i)\le n\,\bar p\,(1-\bar p),$$
+
+where $\bar p$ is the average of the $p_i$. A change to the prompt matters only if it moves the $p_i$. We never see them. We see $X$, once per run.
+:::
 
 With the four words added, Maya's assistant got 27 of the 40 sums right one evening, and only 20 of the same 40 the next morning. To see how that can happen, we follow a single question from the moment a customer sends it.
 
@@ -190,7 +261,7 @@ One piece of text, as a language model sees it: a word, part of a word, a number
 :::
 ::::
 
-Suppose the assistant has written "15% of £240 is £" and must choose the next token. It does not look the number up, and it does not use a calculator. (Some assistants pass their sums to a calculator. Maya's does not, and Chapter 4 shows how that is done.) It has a list of possible tokens, and Figure 1.6 draws the list as a prize wheel.
+Suppose the assistant has written "15% of £240 is £" and must choose the next token. It does not look the number up, and it does not use a calculator. (Some assistants pass their sums to a calculator. Maya's does not, and Chapter 5 shows how that is done.) It has a list of possible tokens, and Figure 1.6 draws the list as a prize wheel.
 
 ::: fig wheel
 **Figure 1.6** Sampling at three temperatures. *Reading guide:* each wheel shows the same four tokens, and the width of a slice is the token's probability. The blue slice is the right number, 36. The grey slices are the wrong ones. The middle wheel is the one Maya's assistant uses. *To remember it:* turn the temperature up, and the wrong slices grow.
@@ -239,6 +310,18 @@ Figure 1.7 lets you be the customer. You ask the bicycle question, the wheel spi
 An AI assistant does not simply "know" or "not know" the answer to a question. For each question it has a **probability** of answering correctly. For an easy question this may be close to 100%, and for a hard one it may be 30%. Every time you ask, the wheel is spun again.
 :::
 
+::: widget four-prob
+:::
+
+::::: mycase day Now turn the wheel on your own case
+Maya's assistant can do better one day and worse the next, with nothing changed. Could the same be true of your case?
+?? If you tried it again tomorrow, would you get exactly the same result?
+- Yes, exactly the same :: Then it behaves like a calculator, and one careful test may be enough. Few things that involve people do.
+- Probably not :: Then part of the result you heard about may be chance. The next stops show how to find out how much.
+- I don't know :: Trying it twice, with nothing changed, would tell you.
+=> If nothing is changed and it is tried again, how much does the result move?
+:::::
+
 ### What Maya can see, and what she cannot
 
 The four extra words change the prompt, and so they may change the probabilities of the tokens that follow. If they help, they raise the probability of a right answer. But Maya cannot see the probabilities. She sees only how many answers came out right.
@@ -262,7 +345,62 @@ A high score may mean that the hidden probabilities are high. It may also mean t
 **In the shop.** The assistant has its own screen on the counter, and it still has some doubts about the price.
 :::::
 
+::::: turn next Your brother asks: "So, do the four words help?" What do you do?
+You know now that chance plays a part in every answer. You still have an evening when the four words did better, and a morning when they did worse.
+
+:::: door add 21 Add the evening and the morning together
+~ You already have the numbers, so it takes a minute.
+# At the kitchen table
+With the four words: 27 + 20 = 47 right answers out of 80. Without them: 21 + 22 = 43 out of 80.
+
+"Four more," says your brother. "Is that a lot?"
+
+You look at the 47 and the 43. To answer him, you would need to know how far a score moves when nothing has changed. You have never measured that.
+! Customers :: Nothing changes for them tonight.
+! Money :: You still cannot say whether the four words save you any sales.
+! What you know :: You have a difference of four, and nothing to compare it with.
+& You added two results together, and could not say what the total meant.
+> You have 47 right answers against 43, and you cannot say whether four more is a lot. In this stop you measure how far a score moves by itself.
+::::
+
+:::: door ten 22 Repeat both tests until you have ten results | maya
+~ It takes ten evenings, and every result goes in a notebook, good or bad.
+# Ten evenings later
+On some evenings the four words win. On others they lose. You are tempted to forget the bad evenings, but you write down every one.
+
+Your notebook now holds ten pairs of scores. Your brother turns the pages. "Which evening should I look at?" he asks.
+
+"All of them," you say. But what should he look for?
+! Customers :: Some are still told wrong prices while you test, as they were before.
+! Money :: It costs you ten evenings of work.
+! What you know :: You have ten honest pairs of scores. Neither of the other choices would tell you as much.
+& You wrote down ten results, the bad ones too.
+> Your notebook holds ten pairs of scores. In this stop you repeat the comparison many more times, and see the pattern that all the evenings make together.
+::::
+
+:::: door cool 23 Turn the temperature down, so that the answers stop changing
+~ At a low temperature, the assistant nearly always picks its likeliest number.
+# The next morning
+You ask for the price of the £240 bicycle ten times, and get £204 ten times. It feels like a success.
+
+Then you try a harder sum, one where a wrong number happens to be the likeliest. The assistant gives the same wrong price ten times in a row.
+
+Your answers are steadier now, but they are not better. And you still cannot tell your brother whether the four words help.
+! Customers :: Everybody who asks that harder sum is now told the same wrong price.
+! Money :: If that price is too low, you lose money on every sale. If it is too high, you lose the sales.
+! What you know :: Steady answers can be steadily wrong.
+& You made the answers steadier, and found that steady is not the same as right.
+> You turned the temperature down, and the answers became steadier but not better. To find out whether the four words help, you still need a fair comparison. This stop shows how to make one.
+::::
+:::::
+
 ## 3. Running Maya's comparison again | 8 min
+
+::: short fig-rerun
+Repeat the comparison 200 times and change nothing. The gains average −0.7 points, but single gains run from −30 to +27.5, with a typical size of 10.6 points. One comparison is one draw from that distribution.
+
+Repeating averages out chance. It does not remove bias: easier questions for one version, kinder marking, or stopping when the result looks good.
+:::
 
 The simplest way to find out how much of a result is chance is to do the same thing again, change nothing, and see how far the result moves. You may have done this with bathroom scales: step off, step on again, and the number is a little different, although you are not.
 
@@ -350,6 +488,15 @@ She would have said that four words made her assistant 15 points better, and she
 :::
 ::::
 
+::::: mycase fair Was your own case a fair comparison?
+An easier set of sums would have helped the four words every time, whatever they did. Something like that can happen in any comparison.
+?? Did the old way and the new way face the same conditions?
+- Yes, the same :: Good. Then chance is the main thing left to rule out.
+- No, they differed :: Then the conditions may explain part of the result, and repeating the test will not remove that part.
+- I don't know :: It is worth asking. An unfair comparison stays unfair, however often it is repeated.
+=> Did both ways face the same conditions, and were they judged in the same way?
+:::::
+
 ::::: stop again Run it again
 - Repeat a test and change nothing, and you see how far the score moves by itself.
 - A gain is the new success rate minus the old one, in points. On 40 questions, one more right answer adds 2.5 points.
@@ -364,6 +511,14 @@ She would have said that four words made her assistant 15 points better, and she
 :::::
 
 ## 4. How large a gain can chance make? | 9 min
+
+::: short fig-ruler
+For a success rate $p$ on $n$ questions, the standard error of the gain between two independent runs, in points, is
+
+$$\mathrm{SE}_{\text{gain}}=100\times\sqrt{\frac{2\,p\,(1-p)}{n}}.$$
+
+With $p=0.525$ and $n=40$ this is 11.2 points. Maya's 15 points is 1.34 standard errors, well inside two. Because both runs use the same questions, the formula errs slightly on the safe side.
+:::
 
 Maya cannot repeat her comparison 200 times, as we have just done. With a real assistant every run costs time and money. Fortunately, a short formula tells her roughly how far a score moves by chance, using a single run. We take it in three steps: the idea, the formula, and a rule for using it.
 
@@ -409,6 +564,9 @@ With Maya's numbers, (1.1) gives 7.9 points for one score and (1.2) gives 11.2 p
 | 5 | Multiply by $\sqrt2$, as in (1.2), because a gain compares two runs. | $1.414\times7.90=11.2$ points |
 | 6 | Compare Maya's gain with its standard error. | $15\div11.2=1.34$ |
 ::::
+
+::: widget four-se
+:::
 
 ::: check
 Figure 1.10 lets us check the formula. The 200 gains there have a typical size of 10.6 points, close to the 11.2 we worked out by hand from a single run.
@@ -465,26 +623,13 @@ Maya's evening (+15) and her next morning (−5) both lie inside the bands, wher
 :::
 ::::
 
-::::: choice friend A friend has good news. What do you say?
-You are still Maya. Your friend Tom runs a café, and has an AI assistant of his own. "Forget breathing," he says. "Offer yours a £20 tip. Mine went from 20 right out of 40 to 28. That's 20 points!" You reach for the chance ruler.
-
-:::: path copy "Thank you, I'll try it tonight"
-That evening the tip scores 25 of 40, against 21 without it, a gain of 10 points. The next morning it scores 20, against 22 without it, a loss of 5. You have seen this film before.
-
-**What you take with you:** 20 points lies inside the light band of Figure 1.12, so Tom's result could be chance. So could both of yours.
-::::
-
-:::: path drop "It's inside the two bands, so it doesn't work"
-Tom looks hurt. "How do you know?" he asks. You look at the ruler again, and you do not know. His gain is 20 ÷ 11.2 = 1.8 standard errors. Chance could have made it, but so could a tip that really helps.
-
-**What you take with you:** a small test that shows nothing clear has not shown that there is nothing there.
-::::
-
-:::: path ask "How did you test it?" | analyst
-"Properly!" says Tom. "Forty questions, once with the tip and once without." You ask whether he tried anything else. "Oh, lots. Capital letters, flattery, a sad story about my cat. About eight other things. The tip was the only one worth mentioning."
-
-**What you take with you:** the best of nine tries is bound to look good. It is the third kind of bias from Section 3, and it comes back in Section 7.
-::::
+::::: mycase size How big is the gain in your own case?
+Maya can judge 15 points because she knows that they rest on 40 questions.
+?? Do you have a number for the gain, and do you know how many tries it rests on?
+- I have both :: If it is a success rate, you can put it into (1.1) and (1.2) now, and see how many standard errors it is.
+- Only the gain :: Ask for the number of tries. A gain of 15 points means little on 40 questions, and a good deal on 160.
+- Neither :: "Better" without a number cannot be checked. Ask for the number first.
+=> How large was the gain, and how many tries does it rest on?
 :::::
 
 ::: sitting End of sitting 1
@@ -504,9 +649,64 @@ This is a good place to stop. We have seen that an AI assistant is stochastic: i
 **In the shop.** The chance ruler hangs under the chart, ready for the next claim.
 :::::
 
+::::: turn friend Tom has good news for you. What do you do?
+Your friend Tom runs a café, and he has an AI assistant too. "Forget breathing," he says. "Offer yours a £20 tip. Mine went from 20 right out of 40 to 28. That's 20 points!" On your chance ruler, 20 points lies just inside the light band.
+
+:::: door copy 41 Thank him, and add the tip to your instructions
+~ 28 right answers instead of 20 sounds too good to miss.
+# One month later
+You were so sure of the tip that you told three other shop owners about it. Now one of them asks how much it has helped you, and you run the test at last.
+
+In the evening the tip scores 25 of 40, against 21 without it, a gain of 10 points. The next morning it scores 20, against 22 without it, a loss of 5.
+
+You have seen this pattern before. How surprising is a gap like Tom's, if the tip does nothing at all?
+! Customers :: For a month they relied on a change that nobody had tested in your shop.
+! Money :: The tip was free. Your good name with three other owners was not.
+! What you know :: Tom's gain was 20 ÷ 11.2 = 1.8 standard errors. Chance could have made it.
+& You used Tom's idea for a month before you tested it.
+> The tip won one evening and lost the next morning. In this stop you find out how often chance alone makes a gap of a given size.
+::::
+
+:::: door drop 42 Tell him that it was only chance
+~ His gain lies inside the bands of the ruler, so you leave your assistant as it is.
+# Tom looks hurt
+"How do you know?" he asks.
+
+You look at the ruler again, and you do not know. His gain is 1.8 standard errors. Chance could have made it, but so could a tip that really helps.
+
+How often would chance make a gap as large as his? "Sometimes" is not much of an answer to give a friend.
+! Customers :: If the tip does work, they go on being told wrong prices that you could have prevented.
+! Money :: You spent nothing, and you may have turned down something good.
+! What you know :: A small test that shows nothing clear has not shown that there is nothing there.
+& You told Tom that his result was chance, although you could not know that.
+> Tom asked how you know, and you had no answer. This stop gives you one: how often chance alone makes a gap of a given size.
+::::
+
+:::: door ask 43 Ask him what else he tried first | maya
+~ How a result was found can matter as much as the result.
+# The best of nine
+"Oh, lots," says Tom. "Capital letters, flattery, a sad story about my cat. Nine things in all. The tip was the only one worth mentioning."
+
+So the 20 points are the best of nine tries, and the best of nine is bound to look good. Tom is not hiding anything. He had not thought that it mattered.
+
+You both look at his numbers again. If the tip did nothing, how often would a gap like that turn up?
+! Customers :: Nothing changes for them today.
+! Money :: It cost you five minutes and a coffee.
+! What you know :: The tip looked better than it is, because eight failures were left out of the story.
+& You asked Tom what else he had tried, and heard about the other eight.
+> You know now that Tom's tip was the best of nine tries. In this stop you find out how often chance alone makes a gap of a given size, even in a single try.
+::::
+:::::
+
 # Sitting 2
 
 ## 5. The shuffle test | 7 min
+
+::: short fig-shuffle
+This is a two-sided permutation test on the gap between two runs. Pool the 80 answers (48 right, 32 wrong), deal them into two piles of 40, and count the gaps of 15 points or more in either direction: 513 of 2,000, so $p=0.26$. The exact value is 0.254. An exact McNemar test, which uses the pairing, gives 0.21.
+
+The verdict is that one evening gives no good reason to believe in the four words. It does not show that they do nothing.
+:::
 
 Welcome back. In sitting 1 we found that chance could easily have made Maya's gain of 15 points. The ruler in Figure 1.12 is quick, but it is only a rule of thumb. In this section we ask the question directly: if the four words did nothing, how often would we see a gap as large as Maya's?
 
@@ -548,6 +748,9 @@ Many people treat a p-value below 0.05, one time in twenty, as a sign that somet
 The line at 0.05 is a habit, not a law of nature. If a wrong decision would cost you a great deal, ask for a smaller p-value.
 :::
 
+::: widget four-p
+:::
+
 ::: warning What a p-value does not tell you
 A p-value of 0.26 does **not** mean that there is a 26% chance that the four words do nothing. It answers a narrower question: if they did nothing, how often would we see a gap like this one?
 :::
@@ -571,7 +774,60 @@ A p-value of 0.26 does **not** mean that there is a 26% chance that the four wor
 **In the shop.** A pack of cards is on the counter, for customers who ask how Maya decides.
 :::::
 
+::::: turn verdict The four words have a p-value of 0.26. What do you do now?
+The words are still in your assistant's instructions. If they did nothing, you would see a gap like that of your first evening about one time in four.
+
+:::: door out 51 Take them out, and announce that they do nothing
+~ 0.26 is far above 0.05, so the matter is closed.
+# At dinner
+"It's proved," you tell your brother. "The four words do nothing."
+
+"Does 0.26 prove that?" he asks. "Or does it say that one evening could not show it?"
+
+He is right. One evening of 40 sums could easily miss a small improvement. You have ten evenings in your notebook, and you announced the result after one.
+! Customers :: They lose nothing that anybody can show.
+! Money :: A small improvement could have slipped away, and you would not know.
+! What you know :: Less than you said you did. One evening gave you no reason to believe in the words. It did not prove that they fail.
+& You closed the case after one evening.
+> You closed the case after one evening, and your brother noticed. In this stop you use all ten evenings, and a computer does the counting.
+::::
+
+:::: door all 52 Look at all ten evenings before you decide | maya
+~ One evening cannot settle it, and your notebook holds more.
+# Eight hundred cards
+Ten evenings with 40 sums, for two versions of the assistant, make 800 answers. You begin to write them on cards.
+
+By card 90 your hand hurts. Then you remember that every card must be shuffled and dealt 2,000 times.
+
+There must be a quicker way.
+! Customers :: They wait a little longer for a better assistant.
+! Money :: It costs you one more evening.
+! What you know :: You have the evidence. You only need a faster way to read it.
+& You waited until you could use all ten evenings.
+> You have 800 answers and no wish to shuffle them by hand. In this stop a few lines of code do it in a moment.
+::::
+
+:::: door again 53 Shuffle again until the p-value looks better
+~ Every new set of shuffles gives a slightly different number.
+# The twentieth try
+You get 0.26. Then 0.25, then 0.27, then 0.26 again. By midnight you have shuffled the same 80 cards twenty times over, and the number has hardly moved.
+
+You could write down the smallest one and forget the others. You think of what you would say to a customer who did that with prices.
+
+Shuffling the same answers again tells you the same thing again. Only new answers could change the verdict.
+! Customers :: They get a tired shopkeeper in the morning.
+! Money :: It costs you a night's sleep, and brings in nothing.
+! What you know :: What you knew at the start of the evening.
+& You shuffled the same cards again and again, and learnt nothing new.
+> You shuffled the same 80 cards until midnight. In this stop a computer does it in a moment, and you bring in all ten evenings.
+::::
+:::::
+
 ## 6. The same ideas in code: Python or R | 8 min
+
+::: short cell-1 cell-2 cell-3
+Cell 1 holds Maya's ten comparisons, with an average gain of −0.75 points. Cell 2 compares the formula (11.1 points) with the spread of her ten gains (9.7 points). Cell 3 is the shuffle test, as a function that you can reuse. If 21 of 40 are right in the old run, the new run needs 31 of 40 to bring the p-value below 0.05.
+:::
 
 We now have everything Maya needs. The next step is to put it into a few lines of code, so that she (and you) can check any comparison in seconds. There are four short cells. If you would rather not read code, read what each cell prints and the paragraph after it.
 
@@ -735,33 +991,62 @@ With 21 of 40 right in the old run, the new run needs **31 of 40 right**. That i
 **In the shop.** A laptop on the workbench runs the test while Maya looks after her customers.
 :::::
 
-## 7. A change that really works | 13 min
+::::: turn plan You have a new idea and a free weekend. How do you test it?
+Ten evenings show no sign that the four words help. Your new idea is to tell the assistant: "Work through the problem step by step." The weekend is long enough to run the 40 sums about 20 times.
 
-Maya is a little disappointed, but she has one more idea. Instead of asking her assistant to breathe, she will ask it to do something useful: "Work through the problem step by step". This time she plans the test before she runs it.
+:::: door once 61 Test it once tonight, and take the weekend off
+~ One run with the new instruction, and one without.
+# Saturday night
+The new instruction gets 26 of the 40 sums right, and the plain assistant gets 21. That is a gain of 12.5 points, or 1.1 standard errors. It looks good.
 
-::::: choice plan You are Maya again. How do you test the new idea?
-You have a free weekend. That is enough time to give the 40 sums to your assistant about 20 times.
-
-:::: path once Test it once tonight, and decide
-The new instruction gets 26 of the 40 sums right, and the plain assistant gets 21. That is a gain of 12.5 points, or 1.1 standard errors. It looks good, and so did the first evening. You are back where you started.
-
-**What you take with you:** a real improvement and a passing one can look the same in a single test.
+So did the first evening with the four words. You switch the new instruction on, but you are back where you started: hoping.
+! Customers :: They may be told fewer wrong prices, or they may not.
+! Money :: You have a free Sunday, and an instruction you cannot vouch for.
+! What you know :: In a single test, a real improvement and a passing one can look the same.
+& You tested your new idea only once.
+> You have one good result, and you have had one of those before. This stop shows what Maya found when she gave the same idea ten tests.
 ::::
 
-:::: path ten Test this one idea ten times, with and without | analyst
-You decide in advance to make ten comparisons and to count all of them, whatever they show. It takes the whole weekend, and it is one idea only. But at the end you will have 400 answers from each version instead of 40.
+:::: door ten 62 Give this one idea the whole weekend | maya
+~ Ten runs with it and ten without. You decide to count all of them, whatever they show.
+# Sunday evening
+You wrote "ten and ten" on the calendar before you started, so there was no question of stopping at a good moment. Some runs went well and some did not. You counted them all.
 
-**What you take with you:** deciding on the number of runs before you start protects you from stopping at a good moment. Maya chooses this path too, so read on to see what she finds.
+You now have 400 answers from each version, instead of 40. You haven't added them up yet.
+
+What will you look for when you do?
+! Customers :: They wait until Monday.
+! Money :: It costs you a whole weekend.
+! What you know :: You have enough answers to tell a real gain from a passing one.
+& You gave one idea ten fair tests, and counted every one.
+> You have 400 answers from each version, and you decided in advance to count them all. This stop shows what they say.
 ::::
 
-:::: path many Test ten different ideas, once each
-You collect ten ideas and give each one a single run. Suppose that nine of them do nothing, and only "step by step" really helps. You crown the one with the highest score. In our simulation, the best of the nine useless ideas scored at least as high as the one that works in 493 of 1,000 attempts, so you may well crown the wrong one.
+:::: door many 63 Test ten different ideas, and keep the best
+~ Each idea gets a single run, and the highest score wins.
+# The prize-giving
+You give ten ideas one run each, and crown the one with the highest score. It feels like a productive weekend.
 
-**What you take with you:** many small tests find a winner every time, but often not the right one.
+Suppose that nine of the ten do nothing, and only "step by step" really helps. In our simulation, the best of the nine useless ideas scored at least as high as the one that works in 493 of 1,000 attempts. You may well have crowned the wrong one.
+! Customers :: If the wrong idea won, they are told as many wrong prices as before.
+! Money :: The idea that would have saved you sales may be in the bin.
+! What you know :: Many small tests always find a winner. Often it is not the right one.
+& You crowned the best of ten ideas after one run each.
+> You crowned the best of ten ideas, and it may be the wrong one. This stop shows what Maya found when she gave one idea all her time.
 ::::
 :::::
 
-She makes ten comparisons, just as before, so each version of the assistant gives 40 × 10 = 400 answers. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
+## 7. A change that really works | 13 min
+
+::: short cell-4
+"Step by step" gets 285 of 400 right against 226 of 400, a gain of 14.75 points. Its 95% bootstrap interval runs from 8 to 21. "Take a deep breath" gains −0.75 points, with an interval from about −8 to 6.
+
+One caution: the 400 answers are ten runs of the same 40 questions, so they say less about other questions than 400 different ones would.
+:::
+
+Maya is a little disappointed, but she has one more idea. Instead of asking her assistant to breathe, she will ask it to do something useful: "Work through the problem step by step". This time she plans the test before she runs it. She decides to make ten comparisons, and to count all of them, whatever they show.
+
+The ten comparisons are made just as before, so each version of the assistant gives 40 × 10 = 400 answers. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
 
 The number should look familiar. It is almost the same gain as on that first evening. The difference is that it now rests on 400 answers from each version instead of 40. To show that difference, a gain should always be reported with an error bar.
 
@@ -796,7 +1081,7 @@ The computer repeats this 2,000 times and sorts the 2,000 gains. We leave out th
 :::: pill deep boot When the bootstrap can be trusted, and one caution here | 1 min
 Ideally, Maya would write thousands of new questions and repeat the whole experiment. She cannot, but the answers she has are her best picture of what those questions would show. Drawing from them at random, and putting each one back, imitates collecting new data of the same kind. The spread of the results tells her how much her gain could have differed. The method was introduced by Bradley [Efron in 1979](#ref-efron).
 
-One caution: ten runs of the same 40 questions are not quite as informative as 400 different questions. The error bar here is reliable for Maya's 40 questions and others very like them. Chapter 6 shows how to allow for repeated questions, and [Miller (2024)](#ref-miller) gives a clear account for AI tests.
+One caution: ten runs of the same 40 questions are not quite as informative as 400 different questions. The error bar here is reliable for Maya's 40 questions and others very like them. Chapter 7 shows how to allow for repeated questions, and [Miller (2024)](#ref-miller) gives a clear account for AI tests.
 ::::
 
 Cell 4 makes the error bar for both of Maya's ideas.
@@ -871,6 +1156,13 @@ One caution. These are the same 40 questions, asked ten times. The answers tell 
 
 ### Five ideas side by side
 
+::: short fig-forest fig-plan
+Of five ideas, only "step by step" has an interval clear of zero. Two warnings for planning:
+
+- **Many tries.** Test four useless tricks once each, and at least one looks 10 or more points better in 427 of 1,000 attempts. Test the winner again, on its own.
+- **Power.** To detect a true gain of 10 points at $p=0.565$, with 80% power at the 5% level, you need about 386 independent answers per version. Runs of the same questions are not independent.
+:::
+
 Maya also tried three other popular tricks: saying please, offering the assistant a £20 tip, and telling it that it is an expert. Figure 1.17 shows all five ideas.
 
 ::: fig forest
@@ -916,7 +1208,7 @@ $$n\approx\frac{2\,p(1-p)\,(1.96+0.84)^2}{(d/100)^2}$$
 
 answers. With $p=0.565$ this gives 386 answers per version to detect a gain of 10 points, and 1,543 to detect 5. Halving the gain needs four times as many answers. For the good idea in Figure 1.18 the true gain is 11.2 points, and the formula asks for 308 answers. The playground agrees: 100 questions with three runs is 300 answers, and 79% of the owners detected the gain.
 
-The formula treats all the answers as independent. Repeated runs of the same questions are not, so more questions are worth more than more runs. Chapter 6 returns to this.
+The formula treats all the answers as independent. Repeated runs of the same questions are not, so more questions are worth more than more runs. Chapter 7 returns to this.
 ::::
 
 ## 8. What the research says | 3 min
@@ -939,6 +1231,15 @@ Maya is invented, but the four words are famous. Here is where they came from, a
 
 So should *you* ask your assistant to take a deep breath? It is unlikely to do much harm, but nothing here gives you a reason to expect that the breath itself will help, and we have not found a study that tests those four words alone on a recent model. Asking for step-by-step work has better evidence behind it: [Kojima and colleagues](#ref-kojima) found large gains in 2022. Many recent assistants already work that way without being asked, and for them [the request adds little](#ref-cot). The only way to know for your own assistant and your own questions is to test it, and now you can.
 
+::::: mycase tries How was your own case found?
+The best of many tries is bound to look good.
+?? Was it the only thing that was tried, or the best of several?
+- The only one :: Then this trap does not apply. The other questions still do.
+- The best of several :: Then it probably looks better than it is. Test it again, on its own.
+- I don't know :: People often leave out what did not work, without meaning any harm. Ask in a friendly way.
+=> What else was tried first?
+:::::
+
 ::::: stop fair A fair test
 - Try enough tricks once each, and chance will make one of them look good.
 - A small test misleads in both directions: it makes useless ideas look good, and it hides good ones.
@@ -950,6 +1251,49 @@ So should *you* ask your assistant to take a deep breath? It is unlikely to do m
 - "None of them can be any good." :: One of them may well be. A single test of each cannot tell you which.
 
 **In the shop.** Word has spread. A customer has come to collect a second bicycle.
+:::::
+
+::::: turn monday It is Monday morning. What do you do with the idea that works?
+On 400 answers from each version, "step by step" gained 14.75 points. If 40 customers a week ask a hard sum, about 6 fewer of them will be told a wrong price. You also still have the four other ideas, which showed no gain.
+
+:::: door all 81 Switch on all five ideas together
+~ If one instruction helps, five should help more.
+# Five notes on the window
+Your assistant is now asked to breathe, to be an expert, to say please, to expect a tip, and to work step by step, all at once.
+
+At the end of the week a customer complains about a price. Is one of the five to blame? You tested each idea by itself, and you never tested the five together. So you have no evidence about the assistant that your customers are using now.
+! Customers :: They use a version that has never been tested.
+! Money :: You had a gain that you could count on, and now you cannot be sure of it.
+! What you know :: A result belongs to the version that was tested, and to no other.
+& You switched on five ideas together, and nobody had tested them together.
+> You switched on a mixture that nobody has tested. The exercises in this stop help you to spot claims that rest on the same mistake.
+::::
+
+:::: door again 82 Switch on that one idea, and test it every month | maya
+~ An assistant can change when the company behind it updates it.
+# The first Monday of the month
+You switch on "step by step" and nothing else. Then you write "test" on the first Monday of every month.
+
+It is a dull job. It takes the assistant a few minutes and you a cup of tea. Most months nothing has changed, and you can say so.
+! Customers :: About 6 fewer of every 40 with a hard sum are told a wrong price.
+! Money :: You lose fewer sales, and spend an hour or two a month on tests.
+! What you know :: What works, by how much, and whether it still does.
+& You kept the one idea that worked, and went on testing it.
+> You kept one idea, and a date in the calendar for the next test. The exercises in this stop use the same tools on other people's claims.
+::::
+
+:::: door done 83 Switch on that one idea, and stop testing
+~ The test is finished, and you have a shop to run.
+# Spring
+For a few months all goes well. Then the company behind your assistant releases a new version. You read about it in the news.
+
+Does "step by step" still help the new version? Perhaps it helps more, and perhaps not at all. Your 800 answers came from an assistant that no longer exists.
+! Customers :: They were well served at first. Now nobody can say.
+! Money :: You lost fewer sales for a while.
+! What you know :: What worked in the past.
+& You kept the one idea that worked, and stopped testing.
+> You stopped testing, and then the assistant changed. The exercises in this stop keep your tools sharp for the next time.
+::::
 :::::
 
 ## 9. Exercises | 5 min
@@ -996,21 +1340,26 @@ An assistant answers three questions. The old version gets 1 of the 3 right and 
 
 ## 10. Summary, and what to do on Monday | 4 min
 
-We began with a puzzle: the same four words made Maya's assistant look 15 points better one evening and 5 points worse the next morning. Here is what we found.
+We began with a puzzle: the same four words made Maya's assistant look 15 points better one evening and 5 points worse the next morning. Behind it was a practical question: how many of her customers are told a wrong price? Here is what we found.
 
 - An AI assistant is stochastic: it draws each answer by chance, so its score moves from run to run even when nothing has changed.
 - On 40 questions, a gain typically moves by about 11 points through chance alone. A longer test moves less.
 - A shuffle test tells you how often chance would make a gap as large as yours. For Maya's evening the answer was about one time in four.
 - An error bar shows the range of true gains that fit your data. If it includes zero, the change may do nothing.
 
-**So which result should Maya believe?** Neither of them alone. Her ten comparisons together show no sign that the four words help, so she takes them out. She keeps "Work through the problem step by step", which has earned its place.
+**So which result should Maya believe?** Neither of them alone. Her ten comparisons together show no sign that the four words help, so she takes them out. She keeps "Work through the problem step by step", which has earned its place: of every 40 customers with a hard sum, about 6 fewer are told a wrong price.
 
+::: storyonly
 You made some decisions of your own along the way. Here they are, beside what an experienced analyst would probably do.
+:::
 
 ::: story
-1. **After the first two results.** Run the same comparison again before anything else. It costs one evening, and it shows how far the score moves by itself. A longer test comes next, once you know how long it needs to be.
-2. **When Tom brings good news.** Ask how it was tested, and what else was tried. The answers often tell you more than the result does.
-3. **When there is one idea left.** Decide on the number of runs first, spend them all on that idea, and count every one.
+1. **After the first two results.** Run the same comparison again before anything else. It costs little, and it shows that the score moves by itself.
+2. **When your brother asks.** Repeat both tests many times and count every result. Then you can see how far chance alone moves the score.
+3. **When Tom brings good news.** Ask how it was tested, and what else was tried. The answers often tell you more than the result does.
+4. **When the p-value is 0.26.** One evening gives no reason to believe in the words, and it does not prove that they fail. Look at all the evidence before you decide.
+5. **When there is a new idea.** Decide on the number of runs first, spend them all on that idea, and count every one.
+6. **When one idea works.** Use the version that you tested, and test it again when anything changes.
 :::
 
 ::: key Use it on Monday
@@ -1020,6 +1369,9 @@ The next time somebody shows you that a change made an AI system better:
 2. Ask for the same test to be run several more times, and look at the average. A gain made by chance tends to fade, and a real one tends to stay.
 3. Ask for an error bar, and check whether it includes zero.
 4. Ask how many other changes were tried first, and whether both versions were given the same questions and the same marking.
+:::
+
+::: mycase end
 :::
 
 ::: widget card
@@ -1040,6 +1392,47 @@ Finally, check yourself against the learning outcomes.
 - Ask what else was tried before this one.
 
 **In the shop.** The bunting is up, there are flowers on the counter, and the assistant gives the right price. The shop is finished, and so is Chapter 1.
+:::::
+
+::::: endings How does your story end?
+You have made your choices, and the shop has lived with them. One page is waiting for you.
+
+:::: ending 91 plan=ten monday=again
+# One year later
+A customer puts a printed message on the counter. "Your assistant told me £204," she says, "and the label says £204. I don't get that everywhere."
+
+It has not all been perfect. The assistant still gets some hard sums wrong, so you check the large orders yourself. But when another shop owner asks how you know that your instructions work, you open the notebook and show them.
+
+! Customers :: Of every 40 with a hard sum, about 6 fewer are told a wrong price than when you began.
+! Money :: You lose fewer sales, and you know where to look when something goes wrong.
+! What you know :: What works, by how much, and since when. You can show the evidence to anybody.
+::::
+
+:::: ending 93 plan=many | monday=all
+# One year later
+A cycling club wants six bicycles at £204 each. Your assistant tells them £1,024. The right total is £1,224.
+
+They have the message in writing, so you keep the promise and lose £200. That evening you read through your assistant's instructions. They are there because they once looked good, and you cannot say which of them help, or whether any of them do harm.
+
+You open a new page in the notebook, and write "40 sums" at the top.
+
+! Customers :: You cannot say whether they are told fewer wrong prices than on the day you began.
+! Money :: One wrong total cost you £200. You don't know how many other sales you have lost.
+! What you know :: You have some good stories, and very little evidence.
+::::
+
+:::: ending 92 else
+# One year later
+The shop is doing well enough. Your assistant seems to make fewer mistakes than it did, and nobody has complained this week.
+
+Then your brother asks, "Is it still better?" You have an instruction that probably helps. But a part of the proof is missing: either you never tested it properly at the start, or you never looked again.
+
+"I think so," you say. A year ago you would have been happy with that answer.
+
+! Customers :: Some of them are probably better served than a year ago. You cannot say how many.
+! Money :: You may be losing sales that you do not hear about.
+! What you know :: Something looked good once. You are not sure that it still does.
+::::
 :::::
 
 <!-- play -->

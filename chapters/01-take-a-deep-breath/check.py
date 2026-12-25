@@ -69,9 +69,16 @@ ok("tries", F["tricks"] == 427)
 # the choices in the story
 runs = lambda idea: [sum(model.answers(idea, k)) for k in model.ORDER]; pl, br, ti, st = map(runs, ("plain", "breath", "tip", "steps"))
 ok("the first choice: three comparisons", (pl[:3], br[:3]) == ([21, 22, 27], [27, 20, 24])); says("27 of the 40 sums right *without* the four words, and 24 *with* them")
+ok("the evening and the morning together", (br[0] + br[1], pl[0] + pl[1]) == (47, 43)); says("27 + 20 = 47 right answers out of 80", "21 + 22 = 43 out of 80")
+ok("over ten evenings the four words win some and lose some", len(pl) == 10 and any(b > p for b, p in zip(br, pl)) and any(b < p for b, p in zip(br, pl)))
+ok("the prices on the story pages", 240 - 36 == 204 and 240 - 24 == 216); ok("exactly 8 of 10", near(math.comb(10, 8) * .8 ** 8 * .2 ** 2, .30, 2))
 ok("the second choice: Tom's tip", near(20 / 11.2, 1.8, 1) and (ti[:2], pl[:2]) == ([25, 20], [21, 22])); says("the tip scores 25 of 40, against 21 without it, a gain of 10 points", "it scores 20, against 22 without it, a loss of 5")
 ok("the third choice", st[0] == 26 and near(12.5 / 11.2, 1.1, 1) and model.ten_ideas() == 493); says("26 of the 40 sums right, and the plain assistant gets 21", "in 493 of 1,000 attempts")
-paths = re.findall(r"^::::: choice (\w+).*?^:::::$", SRC, re.S | re.M); ok("three choices, three paths each, one for the analyst", len(paths) == 3 and all(b.count(":::: path ") == 3 and b.count(" | analyst\n") == 1 for b in re.split(r"^::::: choice ", SRC, flags=re.M)[1:]))
+T_ = re.findall(r"^::::: turn (\w+) .*?^:::::$", SRC, re.S | re.M); D_ = re.findall(r"^:::: door (\w+) (\d+) ", SRC, re.M); ok("six choices, three pages each, with their own numbers", T_ == ["first", "next", "friend", "verdict", "plan", "monday"] and len(D_) == 18 and len({n for _, n in D_}) == 18)
+ok("what is at stake", 40 - 21 == 19 and 40 - 27 == 13 and 240 * .8 == 192 and 204 - 192 == 12 == 216 - 204 and round(40 * .1475) == 6 and 6 * 204 == 1224 and 1224 - 1024 == 200); says("tells 19 of them a wrong price", "bring that down to 13")
+ok("the p-value moves little from one set of shuffles to the next", 1.96 * math.sqrt(.254 * .746 / 2000) < .02)
+ok("Figure 1.10 as bars", all(-12 <= g <= 11 for g in [sum(model.answers("breath", k)) - sum(model.answers("plain", k)) for k in range(1, 201)]))
+ok("the short version agrees", near(100 * math.sqrt(2 * .525 * .475 / 40), 11.2, 1))
 PG = json.loads((HERE / "figures/playground.json").read_text()); c = lambda k, w: round(400 * PG[k][w])
 ok("Figure 1.18", c("0.0|40|1", "big") == 75 and c("0.0|40|1", "flag") == 1 and c("0.6|100|3", "flag") == 316 and c("0.6|40|1", "flag") == 41 and c("0.6|40|10", "flag") == 375 and near(PG["0.6|40|1"]["true"], 11.2, 1) and len(PG) == 48)
 ok("Figure 1.18: tiles agree with the orange bars", all(sum(v["hist"]) == 400 and sum(v["hist"][8:]) == round(400 * v["big"]) for v in PG.values()))
@@ -84,8 +91,8 @@ ok("the expert's loss", F["expert23"] == [16, 28] and near(ns["shuffle_test"]([1
 ok("how the simulation works", near(F["se_real"], 7.2, 1) and min(model.BASE) >= .3 and max(model.BASE) <= .95)
 ok("quiz", near(9 / 11, .8, 1))
 m1 = [int(x) for x in re.findall(r"^\| \d+\. .*? \| (\d+) \|$", SRC, re.M)]; heads = [int(x) for x in re.findall(r"^## \d+\. .*? \| (\d+) min$", SRC, re.M)]
-ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 33 and sum(m1[4:]) == 40)
-says("about 33 minutes, then about 40", "**33**", "**40**", "sitting 2 (about 40 minutes)")
+ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 34 and sum(m1[4:]) == 40)
+says("about 34 minutes, then about 40", "**34**", "**40**", "sitting 2 (about 40 minutes)")
 # the short stops
 ends = re.split(r"^::::: stop ", SRC, flags=re.M)[1:]; ends = [e.split("\n:::::", 1)[0] for e in ends]
 ok("nine stops, each with three lines and the shop", len(ends) == 9 and all(len(re.findall(r"^- (?!.* :: )", e, re.M)) == 3 and "**In the shop.**" in e for e in ends)); says("Nine short stops")
