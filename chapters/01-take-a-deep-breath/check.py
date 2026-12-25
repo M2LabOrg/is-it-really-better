@@ -86,6 +86,10 @@ ok("quiz", near(9 / 11, .8, 1))
 m1 = [int(x) for x in re.findall(r"^\| \d+\. .*? \| (\d+) \|$", SRC, re.M)]; heads = [int(x) for x in re.findall(r"^## \d+\. .*? \| (\d+) min$", SRC, re.M)]
 ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 33 and sum(m1[4:]) == 40)
 says("about 33 minutes, then about 40", "**33**", "**40**", "sitting 2 (about 40 minutes)")
+# the short stops
+ends = re.split(r"^::::: stop ", SRC, flags=re.M)[1:]; ends = [e.split("\n:::::", 1)[0] for e in ends]
+ok("nine stops, each with three lines and the shop", len(ends) == 9 and all(len(re.findall(r"^- (?!.* :: )", e, re.M)) == 3 and "**In the shop.**" in e for e in ends)); says("Nine short stops")
+ok("one quick question in each of the first eight, with one right answer", all(e.count("\n?? ") == 1 and len(re.findall(r"^\+ .* :: ", e, re.M)) == 1 and len(re.findall(r"^- .* :: ", e, re.M)) == 2 for e in ends[:8]) and "??" not in ends[8])
 # the pills: temperature, two standard errors, the exact tests, planning
 Q = d["temps"]; w = {T: [t[1] ** (1 / T) for t in d["tokens"]] for T in (.5, 1, 2)}
 ok("Figure 1.6: three temperatures", all(near(a, b, 3) for T in w for a, b in zip([x / sum(w[T]) for x in w[T]], Q[f"{T:g}"])) and near(sum(w[2]), 1.665, 3) and near(.8 ** .5, .894, 3) and near(100 * Q["2"][0], 54, 0))
@@ -101,6 +105,7 @@ ok("planning", math.ceil(need(10)) == 386 and math.ceil(need(5)) in (1542, 1543)
 PAGE = (HERE / "video").exists()   # the public copy has no builder and no video scripts
 if PAGE:
     import levels
+    import stops; P = [x["min"] for x in stops.plan(SRC) if not x.get("extra")]; ok("the stops hold every section, 7 to 9 minutes each", sum(P) == sum(heads) and min(P) >= 7 and max(P) <= 9)
     ok("no time is typed by hand", RAW != SRC and not levels.check_times(RAW))
 ids = re.findall(r"^:{3,} (?:pill \w+|fig|video|cell|widget|term \S*|ref|more) ?([\w-]+)", SRC, re.M)
 figs = re.findall(r"^\*\*Figure 1\.(\d+)\*\*", SRC, re.M); vids = re.findall(r"^\*\*Video 1\.(\d+)\*\*", SRC, re.M)
