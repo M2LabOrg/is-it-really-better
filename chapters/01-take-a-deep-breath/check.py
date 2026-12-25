@@ -66,6 +66,12 @@ ok("Activity 5 in R", cellkit.run_r([one[2]["r"], "f <- function(k) shuffle_test
 ok("Section 7", R["steps"]["right"] == 285 and R["breath"]["right"] == 223 and R["steps"]["gain"] == 14.75 and R["breath"]["gain"] == -.75 and R["steps"]["p"] == 0 and near(R["steps"]["true"], 11.9, 1)
    and R["steps"]["lo"] < R["steps"]["true"] < R["steps"]["hi"] and all((f["lo"] > 0) == (f["idea"] == "steps") for f in d["forest"]) and all(abs(f["true"]) < 1e-9 for f in d["forest"] if f["idea"] != "steps"))
 ok("tries", F["tricks"] == 427)
+# the choices in the story
+runs = lambda idea: [sum(model.answers(idea, k)) for k in model.ORDER]; pl, br, ti, st = map(runs, ("plain", "breath", "tip", "steps"))
+ok("the first choice: three comparisons", (pl[:3], br[:3]) == ([21, 22, 27], [27, 20, 24])); says("27 of the 40 sums right *without* the four words, and 24 *with* them")
+ok("the second choice: Tom's tip", near(20 / 11.2, 1.8, 1) and (ti[:2], pl[:2]) == ([25, 20], [21, 22])); says("the tip scores 25 of 40, against 21 without it, a gain of 10 points", "it scores 20, against 22 without it, a loss of 5")
+ok("the third choice", st[0] == 26 and near(12.5 / 11.2, 1.1, 1) and model.ten_ideas() == 493); says("26 of the 40 sums right, and the plain assistant gets 21", "in 493 of 1,000 attempts")
+paths = re.findall(r"^::::: choice (\w+).*?^:::::$", SRC, re.S | re.M); ok("three choices, three paths each, one for the analyst", len(paths) == 3 and all(b.count(":::: path ") == 3 and b.count(" | analyst\n") == 1 for b in re.split(r"^::::: choice ", SRC, flags=re.M)[1:]))
 PG = json.loads((HERE / "figures/playground.json").read_text()); c = lambda k, w: round(400 * PG[k][w])
 ok("Figure 1.18", c("0.0|40|1", "big") == 75 and c("0.0|40|1", "flag") == 1 and c("0.6|100|3", "flag") == 316 and c("0.6|40|1", "flag") == 41 and c("0.6|40|10", "flag") == 375 and near(PG["0.6|40|1"]["true"], 11.2, 1) and len(PG) == 48)
 ok("Figure 1.18: tiles agree with the orange bars", all(sum(v["hist"]) == 400 and sum(v["hist"][8:]) == round(400 * v["big"]) for v in PG.values()))
@@ -78,8 +84,8 @@ ok("the expert's loss", F["expert23"] == [16, 28] and near(ns["shuffle_test"]([1
 ok("how the simulation works", near(F["se_real"], 7.2, 1) and min(model.BASE) >= .3 and max(model.BASE) <= .95)
 ok("quiz", near(9 / 11, .8, 1))
 m1 = [int(x) for x in re.findall(r"^\| \d+\. .*? \| (\d+) \|$", SRC, re.M)]; heads = [int(x) for x in re.findall(r"^## \d+\. .*? \| (\d+) min$", SRC, re.M)]
-ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 31 and sum(m1[4:]) == 39)
-says("about 31 minutes, then about 39", "**31**", "**39**", "sitting 2 (about 39 minutes)")
+ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 33 and sum(m1[4:]) == 40)
+says("about 33 minutes, then about 40", "**33**", "**40**", "sitting 2 (about 40 minutes)")
 # the pills: temperature, two standard errors, the exact tests, planning
 Q = d["temps"]; w = {T: [t[1] ** (1 / T) for t in d["tokens"]] for T in (.5, 1, 2)}
 ok("Figure 1.6: three temperatures", all(near(a, b, 3) for T in w for a, b in zip([x / sum(w[T]) for x in w[T]], Q[f"{T:g}"])) and near(sum(w[2]), 1.665, 3) and near(.8 ** .5, .894, 3) and near(100 * Q["2"][0], 54, 0))
