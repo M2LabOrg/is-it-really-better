@@ -181,6 +181,36 @@ BOOK = re.sub(r"^::: tutorial .*?^:::\n", "", SRC, flags=re.S | re.M); say = " "
 ok("chance, never luck", not re.search(r"\bun?luck|\bluck", BOOK + say + (HERE / "figures/figures.js").read_text() + (HERE / "figures/diagrams.py").read_text(), re.I))
 ok("no em dashes", "—" not in SRC)
 ok("Figure 1.18: a gain of 10 points by chance is as common as Figure 1.10 and the formula say", abs(PG["0.0|40|1"]["big"] - (1 - NormalDist(0, 10.4).cdf(8.75))) < .05 and abs(PG["0.0|40|1"]["big"] - F["big200"] / 200) < .05)
+# ------------------------------------------------------------------ the choice moments (figures/moments.json), worked out exactly, with no simulation
+if (HERE / "figures/moments.json").exists():
+    M = json.loads((HERE / "figures/moments.json").read_text()); P_ = {m["id"]: m for m in M["list"]}["hundred"]["plans"]
+    right = lambda i, k: sum(model.answers(i, k)); won = [right("breath", k) - right("plain", k) for k in model.ORDER]
+    ok("the ten evenings of the envelope are the model's", M["evenings"]["diff"] == won and sum(x > 0 for x in won) == 5 and 0 not in won)
+    def score(idea, runs=1):                                      # the chance of each number of right answers
+        d = [1.0]
+        for q in range(40):
+            for _ in range(runs):
+                c1 = model.chance(q, idea); d = [(d[i] if i < len(d) else 0) * (1 - c1) + (d[i - 1] * c1 if i else 0) for i in range(len(d) + 1)]
+        return d
+    def shuffle_p(a, b, m):                                       # the p-value of every possible shuffle of 2m answers
+        k = a + b; return sum(math.comb(k, i) * math.comb(2 * m - k, m - i) for i in range(max(0, k - m), min(m, k) + 1) if abs(2 * i - k) >= abs(a - b)) / math.comb(2 * m, m)
+    for plan, runs in (("once", 1), ("ten", 10)):
+        A, B = score("steps", runs), score("plain", runs); clear = some = 0; m = 40 * runs
+        for x, pa in enumerate(A):
+            if pa < 1e-9: continue
+            hit = False
+            for y in range(x, -1, -1):                            # further apart is never less clear
+                if y == x or B[y] < 1e-12: continue
+                hit = hit or shuffle_p(x, y, m) < .05
+                if hit: clear += pa * B[y]
+                else: some += pa * B[y]
+        if "-v" in sys.argv: print(plan, clear, some)
+        ok(f"a hundred Mayas, plan {plan}", P_[plan]["n"] == [round(100 * clear), round(100 * some), 100 - round(100 * clear) - round(100 * some)])
+    A, U = score("steps"), score("breath"); C_ = list(itertools.accumulate(U)); best = [C_[x] ** 9 - (C_[x - 1] ** 9 if x else 0) for x in range(41)]
+    win = tie = 0
+    win = sum(A[x] * (C_[x - 1] ** 9 if x else 0) for x in range(41)); tie = sum(A[x] * best[x] for x in range(41))
+    ok("a hundred Mayas, plan many", P_["many"]["n"] == [round(100 * win), round(100 * tie), 100 - round(100 * win) - round(100 * tie)])
+    ok("a hundred is a hundred", all(sum(x["n"]) == 100 for x in P_.values()))
 if "--playground" in sys.argv:
     ok("playground.json is what the model gives", json.loads(json.dumps(model.playground())) == PG)
 print(f"check.py: {n} checks passed")

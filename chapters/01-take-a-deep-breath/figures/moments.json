@@ -1,0 +1,36 @@
+{
+ "evenings": {"diff": [6, -2, -3, -3, 4, -4, 1, 2, 2, -6], "static": "The four words won on five evenings and lost on five."},
+ "list": [
+  {"id": "guess", "type": "guess", "turn": "first", "side": "after", "door": "Go on: first, one quick guess",
+   "title": "One guess before you go on",
+   "text": "Suppose you compare the two versions of the assistant on ten evenings. On how many of the ten will the four words win?",
+   "seal": "Seal my guess", "skip": "Go on without a guess",
+   "sealed": "Your guess is sealed", "after": "Nobody marks it. The envelope opens later, when you have all ten evenings."},
+  {"id": "say", "type": "say", "turn": "verdict", "side": "before",
+   "title": "Tell your brother what 0.26 means",
+   "text": "The p-value of your first evening is 0.26. Your brother doesn't know that word, and he wants one sentence.",
+   "first": "The four words …", "second": "… because",
+   "V": ["The four words do nothing", "The four words may or may not help", "The four words work"],
+   "R": ["there is a 26% chance that they do nothing", "0.26 is above 0.05", "one evening could not tell us"],
+   "right": [1, 2],
+   "reply": [["*", 0, "“Is that what 0.26 says?” he asks. “I thought it started from words that do nothing, and asked how often you would still see a gap like yours.”"],
+             [2, "*", "“But chance alone gives a gap like yours about one time in four,” he says. “So how do you know?”"],
+             [0, "*", "“Does 0.26 prove that?” he asks. “Or does it say that one evening could not show it?”"],
+             [1, 1, "“That is the rule,” he says. “But what does it mean for the shop?” Can you give him a reason that he can use?"],
+             [1, 2, "“So one evening is not enough,” he says, and reaches for your notebook. That is what 0.26 can tell you, in words that he can use."]],
+   "tell": "Say it to him", "again": "Say it another way", "keep": "Leave it like that, and go on", "on": "Go on: what do you do now?", "skip": "Go on without a sentence"},
+  {"id": "hundred", "type": "hundred", "turn": "plan", "side": "after", "door": "Go on: see a hundred Mayas do the same",
+   "title": "A hundred Mayas make the same plan",
+   "text": "Your weekend happened once. So imagine a hundred Mayas in a hundred shops, each with a free weekend. Suppose that the new idea really does help. How many of them find out?",
+   "skip": "Go on without them",
+   "plans": {
+    "once": {"name": "One test each", "n": [12, 74, 14], "k": ["see a clear gain", "see a gain that chance could have made", "see no gain, and may drop an idea that works"],
+             "say": "The idea works for all hundred of them. One evening is too short to show it."},
+    "ten": {"name": "Ten tests of one idea", "n": [95, 5, 0], "k": ["see a clear gain", "see a gain that chance could have made", "see no gain"],
+            "say": "It is the same shop and the same idea. Only the plan is different, and nearly all of them find out."},
+    "many": {"name": "Ten ideas, one test each", "n": [51, 12, 37], "k": ["choose the idea that works", "have a tie between that idea and a useless one", "choose an idea that does nothing"],
+             "say": "Here one idea of the ten works, and the other nine do nothing. Every Maya has a winner on the wall, and none of them can tell which kind it is."}},
+   "best": "ten", "see": "See the hundred who gave one idea ten tests",
+   "note": "Worked out from the chapter's simulated assistant, for every hundred shops. A clear gain is one with a p-value below 0.05."}
+ ]
+}

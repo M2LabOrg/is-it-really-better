@@ -4,15 +4,21 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 
 # Chapter 1. Does "take a deep breath" make AI smarter?
 
+::::: start How would you like to find out why?
+Maya adds these four words to the instructions of her shop's AI assistant. She gives it 40 sums, with the words and without them. This is how many it gets right.
+
+::: widget scores
+:::
+
+[[ways]]
+
 ::: video ch01-v0
 **Video 1.0** Welcome to Chapter 1 (about 30 seconds, captions available). A presenter introduces Maya's puzzle and what you will be able to do by the end of the chapter. The presenter is an AI avatar made with Google Vids, and everything said is also in Section 1.
 :::
-
-::: route
-:::
+:::::
 
 ::: budget
-**Nine short stops, one on screen at a time.** Each one ends with a recap and one quick question, and adds something to Maya's shop. Stop whenever you like, because your place is kept. If you prefer one long page, use *Show the whole chapter* above.
+**Nine short stops, one on screen at a time.** Each one ends with a recap and one quick question, and adds something to Maya's shop. Stop whenever you like, because your place is kept. If you prefer one long page, choose *Show the whole chapter* under *Map and options*, at the top of every stop. [How this book works](how-this-book-works) explains the rest.
 
 **Two sittings of main text: about 34 minutes, then about 40.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
 
@@ -198,12 +204,12 @@ The report says: "The new instruction raised the four weakest teams from 21 to 2
 ::::
 
 ::::: stop puzzle Maya's puzzle
-- The same four words gained 15 points on the first evening and lost 5 points the next morning.
+- The same four words won by six right answers on the first evening, and lost by two the next morning.
 - A calculator is deterministic. An AI assistant is stochastic, because chance plays a part in every answer.
 - One good result is not enough to go on.
 
 ?? You ask an assistant the same question five times and get the same right answer each time. What can you conclude?
-- It is deterministic, at least for this question :: It may be. But an assistant that is right only 80% of the time gives five right answers in a row about one time in three.
+- It is deterministic, at least for this question :: Five answers cannot show that. An assistant that is right only 80% of the time gives five right answers in a row about one time in three.
 + It is probably right most of the time, and you cannot yet say how often :: Yes. Five answers rule out a very poor assistant, and leave a wide range of possibilities.
 - Nothing at all, because chance plays a part :: Five answers do tell you something. An assistant that is right half the time would do this only about once in 32 tries.
 
@@ -235,11 +241,12 @@ You make a pot of tea and run both tests once more. This time the assistant gets
 
 You now have three comparisons. The four words won the first one and lost the other two, and you changed nothing in between.
 
-So why do the scores move at all?
+So something other than your four words moves the scores.
 ! Customers :: They had to wait an hour, but nobody was told a price that you doubted.
 ! Money :: You lost an hour of sales.
 ! What you know :: The scores move when nothing has changed. You could not have learnt that from one test.
 & You tested again before you trusted a good result.
+>> 2 you have seen that the scores move by themselves, and a short card tells you why :: You ran the same comparison three times, and the scores moved each time. In this stop you repeat it many more times, and see the pattern that all the results make together.
 > You ran the same comparison three times and got three different results. This stop shows why the same assistant can give different answers to the same question.
 ::::
 
@@ -434,6 +441,13 @@ Use the share of right answers in each row as an estimate of $p_i$, the probabil
 :::
 ::::
 
+::::: bridge 2 Why did it say £216?
+An assistant picks each small piece of its answer, called a **token**, by chance. So each question has a probability of a right answer, and asking again is a new draw.
+?? It answers a certain question correctly 80% of the time. Ten customers ask it. How many are told the right answer?
+- Exactly eight, every time :: Eight is the average. One group of ten can have a few more or a few less.
++ About eight, and it varies :: That is right. Each answer is a new draw.
+:::::
+
 ::::: stop answers How an assistant answers
 - An assistant writes its answer one token at a time, and picks each token by chance.
 - Each question has a probability of a right answer. Asking again does not change it.
@@ -470,13 +484,17 @@ You look at the 47 and the 43. To answer him, you would need to know how far a s
 # Ten evenings later
 On some evenings the four words win. On others they lose. You are tempted to forget the bad evenings, but you write down every one.
 
-Your notebook now holds ten pairs of scores. Your brother turns the pages. "Which evening should I look at?" he asks.
+::: tenevenings 22
+:::
 
-"All of them," you say. But what should he look for?
+Your brother turns the pages. "Which evening should I look at?" he asks.
+
+"All of them," you say. The score moves up and down by itself. But how far can it move?
 ! Customers :: Some are still told wrong prices while you test, as they were before.
 ! Money :: It costs you ten evenings of work.
 ! What you know :: You have ten honest pairs of scores. Neither of the other choices would tell you as much.
 & You wrote down ten results, the bad ones too.
+>> 3 you have repeated the comparison yourself, ten times :: Your notebook holds ten pairs of scores, and they move up and down by themselves. This stop shows how far you should expect them to move.
 > Your notebook holds ten pairs of scores. In this stop you repeat the comparison many more times, and see the pattern that all the evenings make together.
 ::::
 
@@ -558,7 +576,9 @@ Figure 1.10 repeats Maya's whole comparison as many times as you like. Each time
 Individual squares switch on and off from one run to the next, although nothing about the question or the assistant has changed. The gains collect around zero, with about half on each side. Over all 200 comparisons the average gain is −0.7 points, but single comparisons range from −30 to +27.5. In 38 of the 200, the four words looked at least 10 points better, and in 42 they looked at least 10 points worse.
 :::
 
-So Maya's delight on the first evening and her disappointment the next morning have the same cause. In this simulation the four words do nothing at all. We know, because we built it that way. All the ups and downs in Figure 1.10 come from the assistant's own sampling.
+So Maya's delight on the first evening and her disappointment the next morning have the same cause. In this simulation the four words do nothing at all. We know, because we built it that way. All the ups and downs in Figure 1.10 come from the way the assistant picks its answers by chance.
+
+Maya cannot know that. She has only her scores, and so will you when you test an idea of your own. So from here on we go back to her side of the counter, and ask what the scores alone can tell her.
 
 ### Chance is not the same as bias
 
@@ -652,7 +672,14 @@ Ana marked the old version of an assistant: 33 of 60 answers right. Ben marked t
 :::
 ::::
 
-::::: stop again Run it again
+::::: bridge 3 What if she tried 200 times?
+A **gain** is the new success rate minus the old one, in **points**. One more right answer in 40 is 2.5 points. Repeating a test averages out chance, but it does not remove **bias**, such as giving one version easier sums.
+?? One version gets easier sums, and you repeat the test ten times. What does the repeating do?
+- It solves the problem :: Chance does average out, but the easier sums help the same version every time.
++ It makes the result steadier, and still unfair :: That is right. The easier sums push the result the same way in every run.
+:::::
+
+::::: stop again How far do the scores move?
 - Repeat a test and change nothing, and you see how far the score moves by itself.
 - A gain is the new success rate minus the old one, in points. On 40 questions, one more right answer adds 2.5 points.
 - Repeating averages out chance. It does not remove bias.
@@ -675,7 +702,7 @@ $$\mathrm{SE}_{\text{gain}}=100\times\sqrt{\frac{2\,p\,(1-p)}{n}}.$$
 With $p=0.525$ and $n=40$ this is 11.2 points. Maya's 15 points is 1.34 standard errors, well inside two. Because both runs use the same questions, the formula errs slightly on the safe side.
 :::
 
-Maya cannot repeat her comparison 200 times, as we have just done. With a real assistant every run costs time and money. Fortunately, a short formula tells her roughly how far a score moves by chance, using a single run. We take it in three steps: the idea, the formula, and a rule for using it.
+A simulation can repeat Maya's comparison 200 times, but Maya cannot. With a real assistant every run costs time and money. Fortunately, a short formula tells her roughly how far a score moves by chance, using a single run. We take it in three steps: the idea, the formula, and a rule for using it.
 
 ### The idea: the standard error
 
@@ -690,6 +717,8 @@ The **true success rate** is the one you would get from an endless test on new q
 ::::
 
 ### The formula
+
+If you would rather not work with formulas, read the sentence after each one and go on. Later you need only one number from them: with Maya's 40 questions, chance alone typically moves a gain by about 11 points.
 
 The formula uses two numbers that Maya already has: $n$, the number of questions in the run, and $p$, the success rate written as a fraction between 0 and 1. For her run without the four words, $n=40$ and $p=21\div40=0.525$. The standard error of one score, in points, is
 
@@ -724,7 +753,7 @@ With Maya's numbers, (1.1) gives 7.9 points for one score and (1.2) gives 11.2 p
 :::
 
 ::: check
-Figure 1.10 lets us check the formula. The 200 gains there have a typical size of 10.6 points, close to the 11.2 we worked out by hand from a single run.
+Figure 1.10, in stop 3, lets us check the formula. It repeats Maya's comparison 200 times with nothing changed. The 200 gains have a typical size of 10.6 points, close to the 11.2 we worked out by hand from a single run.
 :::
 
 :::: pill deep se Where the formula comes from, and why it errs on the safe side | 1 min
@@ -1042,7 +1071,7 @@ An analyst put all 400 answers on cards, shuffled them as Maya did, and reports 
 :::::
 
 ::::: turn verdict The four words have a p-value of 0.26. What do you do now?
-Two weeks have passed. The words are still in your assistant's instructions, and your notebook now holds ten evenings of both tests. So far you have looked closely at the first one only. If the words did nothing, you would see a gap like that of your first evening about one time in four.
+Two weeks have passed. The words are still in your assistant's instructions. You went on running both tests after closing time, and your notebook now holds ten evenings. Your p-value comes from the first one only. If the words did nothing, you would see a gap like that of your first evening about one time in four.
 
 :::: door out 51 Take them out, and announce that they do nothing
 ~ 0.26 is far above 0.05, so the matter is closed.
@@ -1061,17 +1090,21 @@ He is right. One evening of 40 sums could easily miss a small improvement. You h
 
 :::: door all 52 Look at all ten evenings before you decide | maya
 ~ One evening cannot settle it, and your notebook holds more.
-# Eight hundred cards
-Ten evenings with 40 sums, for two versions of the assistant, make 800 answers. You begin to write them on cards.
+# Four hundred answers each
+Your brother reads out the scores, and you add them up.
 
-By card 90 your hand hurts. Then you remember that every card must be shuffled and dealt 2,000 times.
+::: tenevenings 52
+:::
 
-There must be a quicker way.
-! Customers :: They wait a little longer for a better assistant.
-! Money :: It costs you one more evening.
-! What you know :: You have the evidence. You only need a faster way to read it.
+With the four words, 223 of the 400 answers were right. Without them, 226 of the 400 were right.
+
+"Ten evenings of deep breaths," he says, "and three right answers fewer."
+! Customers :: Taking the words out will not harm them, as far as anybody can see.
+! Money :: It costs you one more evening, and you stop relying on words that show no gain.
+! What you know :: Ten evenings show no sign that the words help. A very small effect could still be hiding.
 & You waited until you could use all ten evenings.
-> You have 800 answers and no wish to shuffle them by hand. In this stop a few lines of code do it in a moment.
+>> 6 you have the ten evenings added up, and you don't need the code today
+> You added up all ten evenings, 223 right answers against 226. In this stop a few lines of code check how surprising a difference like that would be.
 ::::
 
 :::: door again 53 Shuffle again until the p-value looks better
@@ -1091,6 +1124,9 @@ Shuffling the same answers again tells you the same thing again. Only new answer
 :::::
 
 ## 6. The same ideas in code: Python or R | 8 min
+
+::: tenevenings 60
+:::
 
 ::: short cell-1 cell-2 cell-3
 Cell 1 holds Maya's ten comparisons, with an average gain of −0.75 points. Cell 2 compares the formula (11.1 points) with the spread of her ten gains (9.7 points). Cell 3 is the shuffle test, as a function that you can reuse. If 21 of 40 are right in the old run, the new run needs 31 of 40 to bring the p-value below 0.05.
@@ -1294,6 +1330,13 @@ New    4  6  3  8  5  7  2  9  6 95
 :::
 ::::
 
+::::: bridge 6 Can a few lines of code do this?
+Over ten evenings the four words changed the score by −0.75 points on average. That is no sign that they help. The code is there whenever you want it.
+?? Does that prove that they do nothing?
+- Yes :: It shows no sign of a gain. A very small effect could still hide in 400 answers.
++ No, but there is no reason to expect a gain :: That is right. The evidence goes no further than that.
+:::::
+
 ::::: stop code The test in code
 - A few lines of Python or R deal the cards 2,000 times in a moment.
 - Both languages give a p-value of 0.26 for Maya's evening.
@@ -1307,7 +1350,7 @@ New    4  6  3  8  5  7  2  9  6 95
 **In the shop.** A laptop on the workbench runs the test while Maya looks after her customers.
 :::::
 
-::::: turn plan You have a new idea and a free weekend. How do you test it?
+::::: turn plan You have a new idea and a free weekend. How do you test it? | always Go on: you have a new idea
 Ten evenings show no sign that the four words help. Your new idea is to tell the assistant: "Work through the problem step by step." The weekend is long enough to run the 40 sums about 20 times.
 
 :::: door once 61 Test it once tonight, and take the weekend off
@@ -1330,11 +1373,12 @@ You wrote "ten and ten" on the calendar before you started, so there was no ques
 
 You now have 400 answers from each version, instead of 40. You haven't added them up yet.
 
-What will you look for when you do?
+You will add them up on Monday.
 ! Customers :: They wait until Monday.
 ! Money :: It costs you a whole weekend.
 ! What you know :: You have enough answers to tell a real gain from a passing one.
 & You gave one idea ten fair tests, and counted every one.
+>> 8 you planned a fair test yourself, and counted every run
 > You have 400 answers from each version, and you decided in advance to count them all. This stop shows what they say.
 ::::
 
@@ -1360,9 +1404,9 @@ Suppose that nine of the ten do nothing, and only "step by step" really helps. I
 One caution: the 400 answers are ten runs of the same 40 questions, so they say less about other questions than 400 different ones would.
 :::
 
-Maya is a little disappointed, but she has one more idea. Instead of asking her assistant to breathe, she will ask it to do something useful: "Work through the problem step by step". This time she plans the test before she runs it. She decides to make ten comparisons, and to count all of them, whatever they show.
+Now for Maya's new idea. Instead of asking her assistant to breathe, she asks it to do something useful: "Work through the problem step by step". This section shows the test that settles it. She planned it before she ran it: ten comparisons, all of them counted, whatever they showed.
 
-The ten comparisons are made just as before, so each version of the assistant gives 40 × 10 = 400 answers. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
+In each comparison the assistant answers the same 40 sums, once without the new instruction and once with it. Ten comparisons give 40 × 10 = 400 answers from each version. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
 
 The number should look familiar. It is almost the same gain as on that first evening. The difference is that it now rests on 400 answers from each version instead of 40. To show that difference, a gain should always be reported with an error bar.
 
@@ -1400,7 +1444,7 @@ Ideally, Maya would write thousands of new questions and repeat the whole experi
 One caution: ten runs of the same 40 questions are not quite as informative as 400 different questions. The error bar here speaks about Maya's 40 questions. To speak about new questions, you draw whole questions from the bag, each with all of its answers, instead of single answers. Chapter 7 shows how to allow for repeated questions, and [Miller (2024)](#ref-miller) gives a clear account for AI tests.
 ::::
 
-Cell 4 makes the error bar for both of Maya's ideas.
+Cell 4 makes the error bar for both of Maya's ideas. If it is your first cell, choose Python or R with the tabs at the top, and press play. The page runs the three cells of Section 6 for you first. If you would rather not read code, read the paragraph under the output.
 
 ::: cell 4 Error bars for both ideas
 ```python
@@ -1544,7 +1588,7 @@ Maya also tried three other popular tricks: saying please, offering the assistan
 Because this is a simulation, we can now look behind the curtain. "Step by step" really does help Maya's assistant, by 11.9 points on average, and that value lies inside the green error bar. The other four ideas do nothing at all. Our methods picked out the one idea that works, and raised no false alarm about the other four.
 
 ::: warning Try enough tricks, and chance will make one look good
-Suppose Maya tests the plain assistant once, and then four tricks that do nothing, once each, on the same 40 questions. How often will at least one trick look 10 or more points better? In our simulation it happened in **427 of 1,000** attempts. This is the third kind of bias from Section 3: if you report only the winner, its gain is too high on average. So test the winner again, on its own, before you believe it. Chapter 11 returns to this problem.
+Suppose Maya tests the plain assistant once, and then four tricks that do nothing, once each, on the same 40 questions. How often will at least one trick look 10 or more points better? In our simulation it happened in **427 of 1,000** attempts. This is a bias, like those in Section 3: if you report only the winner, its gain is too high on average. So test the winner again, on its own, before you believe it. Chapter 11 returns to this problem.
 :::
 
 ### Plan a fair test
@@ -1663,6 +1707,13 @@ A team tested ten ideas, each against its own fresh run of the present version. 
 :::
 ::::
 
+::::: bridge 8 How large a test would you trust?
+Try enough ideas once each, and chance will make one of them look good. So test a winner again, by itself, before you trust it.
+?? A friend tries 20 prompts, once each, and shows you the best. What do you say?
+- "Use it. It beat 19 others." :: The best of 20 single tests is bound to look good, even if all 20 are equally good.
++ "Could you test that one again, by itself?" :: That is right. A gain made by chance tends to fade.
+:::::
+
 ::::: stop fair A fair test
 - Try enough tricks once each, and chance will make one of them look good.
 - A small test misleads in both directions: it makes useless ideas look good, and it hides good ones.
@@ -1676,8 +1727,8 @@ A team tested ten ideas, each against its own fresh run of the present version. 
 **In the shop.** Word has spread. A customer has come to collect a second bicycle.
 :::::
 
-::::: turn monday It is Monday morning. What do you do with the idea that works?
-On 400 answers from each version, "step by step" gained 14.75 points. If 40 customers a week ask a hard sum, about 6 fewer of them will be told a wrong price. The error bar allows anything from 3 to 8. You also still have the four ideas that showed no gain: the deep breath, the expert, "please" and the tip.
+::::: turn monday It is Monday morning. What do you do with the idea that works? | always Go on: it is Monday morning
+The weekend was only a beginning. In the evenings since then, "step by step" has had ten tests beside the plain assistant. On 400 answers from each version it gained 14.75 points. If 40 customers a week ask a hard sum, about 6 fewer of them will be told a wrong price. The error bar allows anything from 3 to 8. You gave four popular ideas the same ten tests, one idea at a time, and none of them showed a gain: the deep breath, saying please, a promised tip, and telling the assistant that it is an expert.
 
 :::: door all 81 Switch on all five ideas together
 ~ If one instruction helps, five should help more.
@@ -1881,7 +1932,7 @@ Finally, check yourself against the learning outcomes.
 - Look for the error bar, and check whether it includes zero.
 - Ask what else was tried before this one.
 
-**In the shop.** The bunting is up, there are flowers on the counter, and the assistant gives the right price. The shop is finished, and so is Chapter 1.
+**In the shop.** The bunting is up, there are flowers on the counter, and the assistant gives the right price. You have reached the end of Chapter 1.
 :::::
 
 ::::: endings How does your story end?
