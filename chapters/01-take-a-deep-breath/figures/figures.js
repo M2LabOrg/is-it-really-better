@@ -22,7 +22,7 @@
     var busy = false;
     on("ask-go", function(){ if (busy || n >= MAX) return; if (calm) return one(true); busy = true; $("ask-a").textContent = "15% of £240 is £ …";
       go(7, 70, function(i){ mark((i * 3 + n) % 4); }, function(){ busy = false; one(true); }); });
-    on("ask-ten", function(){ if (busy) return; busy = true; go(Math.min(10, MAX - n), 60, function(){ one(true); }, function(){ busy = false; }); });
+    on("ask-ten", function(){ if (busy) return; busy = true; go(Math.min(10 - n % 10, MAX - n), 60, function(){ one(true); }, function(){ busy = false; }); });
     on("ask-rs", function(){ go(0); busy = false; n = right = 0; dots.textContent = ""; mark(-1); $("ask-a").textContent = "15% of £240 is £ …"; $("ask-c").textContent = "No customer yet. Press play."; });
   })();
 
@@ -67,7 +67,7 @@
       $("sh-st").textContent = n ? (n >= T.length ? "All 2,000 shuffles." : "Shuffle " + n.toLocaleString("en-GB") + "…") : "Maya’s real piles. Press play to shuffle.";
     }
     on("sh-go", function(){ go(0); if (n < T.length) { n++; draw(); } });
-    on("sh-hun", function(){ var to = Math.min(T.length, n + 100); go(25, 45, function(i, last){ n = last ? to : Math.min(to, n + 4); draw(); }); });
+    on("sh-hun", function(){ var to = Math.min(T.length, n + 100 - n % 100); go(25, 45, function(i, last){ n = last ? to : Math.min(to, n + 4); draw(); }); });
     on("sh-all", function(){ var from = n; go(20, 45, function(i, last){ n = last ? T.length : Math.round(from + (T.length - from) * (i + 1) / 20); draw(); }); });
     on("sh-rs", function(){ go(0); n = 0; draw(); });
     draw();

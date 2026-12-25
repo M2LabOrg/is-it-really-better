@@ -114,7 +114,20 @@ from functools import lru_cache
 import random as _r
 @lru_cache(None)
 def pval(a, b, n): h = a + b; return sum(C(h, k) * C(2 * n - h, n - k) for k in range(max(0, h - n), min(h, n) + 1) if abs(2 * k - h) >= abs(a - b)) / C(2 * n, n)
-ok("six challenges, each with a full solution", len(re.findall(r"^:::: pill test .*?^::: solution .*?^::::$", SRC, re.M | re.S)) == 6)
+ok("nine challenges, each with a full solution, one in every stop", len(re.findall(r"^:::: pill test .*?^::: solution .*?^::::$", SRC, re.M | re.S)) == 9 and all(e.count("\n:::: pill test ") == 1 for e in re.split(r"^::::: stop ", SRC, flags=re.M)[:9]))
+def _pmf(ps):
+    d_ = [1.0]
+    for q in ps: d_ = [(d_[i] if i < len(d_) else 0) * (1 - q) + (d_[i - 1] * q if i else 0) for i in range(len(d_) + 1)]
+    return d_
+def _sd(d_): return math.sqrt(sum(d_[a] * d_[b] * (b - a) ** 2 for a in range(41) for b in range(41))) * 2.5
+dA = _pmf(model.BASE); dB = _pmf([sum(model.BASE) / 40] * 40); big = [(b - a, dA[a] * dA[b]) for a in range(41) for b in range(41) if b - a >= 4]; pb = sum(v for _, v in big)
+ok("what you hear, and what you don't", round(1000 * pb / 5) * 5 == 195 and near(2.5 * sum(g * v for g, v in big) / pb, 14.5, 1)); says("about 195 of the 1,000", "gain is 14.5 points", "Ask the 805")
+ok("the same questions, or new ones", near(_sd(dA), 10.2, 1) and near(_sd(dB), 11.0, 1)); says("10.2 points under plan A and by 11.0 under plan B")
+ok("three ideas, one budget", near(math.sqrt(.48 / 200), .049, 3) and near(math.sqrt(.48 / 300), .040, 3) and 9 > 2 * 4.0)
+def flags(d_): return 400 * sum(d_[a] * d_[b] for a in range(41) for b in range(a + 1, 41) if pval(b, a, 40) < .05)
+ok("the shuffle test is over-cautious on 40 questions", flags(dA) < flags(dB) < 10 and round(400 * PG["0.0|40|1"]["flag"]) == 1); says("Only 1 of the 400 passes", "you might expect about 10")
+ok("a gain of 14.75 points is about 6 of 40, and its error bar 3 to 8", [round(.4 * g) for g in (8, 14.75, 21)] == [3, 6, 8]); says("as few as 3")
+
 ok("stop 1: five right answers in a row", near(.8 ** 5, .328, 3) and .5 ** 5 == 1 / 32)
 ok("two assistants", near(math.sqrt(10), 3.2, 1) and near(math.sqrt(10) / .4, 7.9, 1)); says("3.2$ answers, or 7.9 points")
 ok("a supplier's claim", near(100 * math.sqrt(.18 / 250), 2.68, 2) and near(4 / 2.68, 1.5, 1) and near(.18 * 1e4 / 4, 450, 6)); says("n=0.18\\times10{,}000\\div4=450")
