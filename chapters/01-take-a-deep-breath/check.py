@@ -109,6 +109,25 @@ up = sum(a == "0" and b == "1" for a, b in zip(*d["runs"][0])); dn = sum(a == "1
 ok("McNemar's test", (up, dn) == (11, 5) and near(2 * sum(C(16, k) for k in range(6)) / 2 ** 16, .21, 2)); says("11 questions went from wrong to right", "5 went from right to wrong", "The other 24")
 need = lambda g: 2 * .565 * .435 * 2.8 ** 2 / (g / 100) ** 2
 ok("planning", math.ceil(need(10)) == 386 and math.ceil(need(5)) in (1542, 1543) and abs(need(11.2) - 308) < 1.5 and near(PG["0.6|100|3"]["flag"], .79, 2))
+# the challenges, one in most stops, for readers who already know some statistics
+from functools import lru_cache
+import random as _r
+@lru_cache(None)
+def pval(a, b, n): h = a + b; return sum(C(h, k) * C(2 * n - h, n - k) for k in range(max(0, h - n), min(h, n) + 1) if abs(2 * k - h) >= abs(a - b)) / C(2 * n, n)
+ok("six challenges, each with a full solution", len(re.findall(r"^:::: pill test .*?^::: solution .*?^::::$", SRC, re.M | re.S)) == 6)
+ok("stop 1: five right answers in a row", near(.8 ** 5, .328, 3) and .5 ** 5 == 1 / 32)
+ok("two assistants", near(math.sqrt(10), 3.2, 1) and near(math.sqrt(10) / .4, 7.9, 1)); says("3.2$ answers, or 7.9 points")
+ok("a supplier's claim", near(100 * math.sqrt(.18 / 250), 2.68, 2) and near(4 / 2.68, 1.5, 1) and near(.18 * 1e4 / 4, 450, 6)); says("n=0.18\\times10{,}000\\div4=450")
+ok("a hundred changes", near(4.5 / 12.5, .36, 6) and near(4.5 / 6.5, .69, 2)); says("4.5\\div12.5=36\\%", "4.5\\div6.5=69\\%")
+_g = _r.Random(5); peek = once = 0
+for _ in range(4000):
+    a = b = 0; hit = False
+    for e in range(1, 11):
+        a += sum(_g.random() < q for q in model.BASE); b += sum(_g.random() < q for q in model.BASE); now = pval(a, b, 40 * e) < .05; hit = hit or now
+    peek += hit; once += now
+ok("stopping when it looks good", round(peek / 40) == 11 and round(once / 40) == 3); says("About 11 in 100 announced", "it was about 3 in 100")
+ok("is it worth paying for", [round(40 * g / 100 / 3 * 30) for g in (8, 14.75, 21)] == [32, 59, 84] and near(35 / (5.9 * 30), .2, 1)); says("| £59 | £24 |", "| £32 | −£3 |", "| £84 | £49 |")
+ok("read this slide", near(pval(93, 82, 100), .03, 2) and near(1 - .95 ** 30, .79, 2)); says("(p = 0.03)", "0.95^{30}=79")
 PAGE = (HERE / "video").exists()   # the public copy has no builder and no video scripts
 if PAGE:
     import levels
