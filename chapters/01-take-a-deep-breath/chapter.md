@@ -12,31 +12,31 @@ Chapter 1 of 12 · Part A: How an LLM answers · two sittings
 :::
 
 ::: budget
-**Two sittings of main text: about 31 minutes, then about 39.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
+**Two sittings of main text: about 33 minutes, then about 40.** Sitting 1 needs only a pencil and some paper. Sitting 2 adds a few short pieces of code, in Python or in R, which run in this page with nothing to install. The pills along the way are optional, and each one shows its own length. Those marked *Video* and *New to this?* help if the ideas are new to you. Those marked *Go deeper* are for readers who know some statistics already.
 
 | Sitting 1: why one result can mislead you | minutes |
 |---|---|
-| 1. Introduction and learning outcomes | 7 |
+| 1. Introduction and learning outcomes | 8 |
 | 2. How an AI assistant writes an answer | 8 |
 | 3. Running Maya's comparison again | 8 |
-| 4. How large a gain can chance make? | 8 |
-| **Sitting 1 total** | **31** |
+| 4. How large a gain can chance make? | 9 |
+| **Sitting 1 total** | **33** |
 
 | Sitting 2: telling a real gain from chance | minutes |
 |---|---|
 | 5. The shuffle test | 7 |
 | 6. The same ideas in code: Python or R | 8 |
-| 7. A change that really works | 12 |
+| 7. A change that really works | 13 |
 | 8. What the research says | 3 |
 | 9. Exercises | 5 |
 | 10. Summary, and what to do on Monday | 4 |
-| **Sitting 2 total** | **39** |
+| **Sitting 2 total** | **40** |
 | 11. Your turn: write the verdict (optional) | +8 |
 :::
 
 # Sitting 1
 
-## 1. Introduction and learning outcomes | 7 min
+## 1. Introduction and learning outcomes | 8 min
 
 Maya runs a small online shop that sells refurbished bicycles. An **AI assistant**, a program that you write to in ordinary words and that writes back, answers her customers' everyday sums: what is 15% off £240, and what do two tyres and a pump come to?
 
@@ -48,7 +48,29 @@ The next morning she repeats both tests to show her brother. Without the four wo
 **Figure 1.1** Maya's test, on the evening and again the next morning. *Reading guide:* follow the arrows from the top. The same 40 sums go to the assistant twice, once without the four words and once with them, and Maya counts the right answers. Each strip below has 40 squares, one for each sum. A filled square is a right answer. *To remember it:* the same test on the same assistant gave a different score.
 :::
 
-The sums are the same, the assistant is the same, and so are the four words. So which result should Maya believe?
+The sums are the same, the assistant is the same, and so are the four words. So which result should Maya believe? Take her place for a minute. There is no wrong choice here, and you can come back and try the others.
+
+::::: choice first You are Maya. What do you do next?
+You have two results that disagree, and customers are writing to your assistant at this moment.
+
+:::: path keep Keep the four words, and get on with the day
+You leave the four words in. They cost nothing, and the first evening was so promising. A month later your brother asks how much they have helped. You open your notes and find the same two results as before, 15 points up and 5 points down. Customers have been busy, but nobody has been counting. You have been using the words for a month, and you know no more about them than you did on day one.
+
+**What you take with you:** using something is not the same as testing it.
+::::
+
+:::: path again Run the same comparison once more | analyst
+You make a pot of tea and repeat both tests, changing nothing. This time the assistant gets 27 of the 40 sums right *without* the four words, and 24 *with* them. The best score of the first evening has come back, on the wrong side. You now have three comparisons and three different answers.
+
+**What you take with you:** the score moves even when nothing has changed. Section 2 explains why.
+::::
+
+:::: path longer Write a longer test first
+You spend the weekend writing 120 more sums, so that you have 160. It is dull work, but it feels like the serious thing to do. Then a doubt creeps in. If 40 sums were too few, how do you know that 160 are enough?
+
+**What you take with you:** a longer test is steadier, and a short formula tells you by how much. You will find it in Section 4, where Maya writes exactly this test.
+::::
+:::::
 
 ### Why this matters beyond Maya's shop
 
@@ -300,7 +322,7 @@ She would have said that four words made her assistant 15 points better, and she
 :::
 ::::
 
-## 4. How large a gain can chance make? | 8 min
+## 4. How large a gain can chance make? | 9 min
 
 Maya cannot repeat her comparison 200 times, as we have just done. With a real assistant every run costs time and money. Fortunately, a short formula tells her roughly how far a score moves by chance, using a single run. We take it in three steps: the idea, the formula, and a rule for using it.
 
@@ -402,8 +424,30 @@ Maya's evening (+15) and her next morning (−5) both lie inside the bands, wher
 :::
 ::::
 
+::::: choice friend A friend has good news. What do you say?
+You are still Maya. Your friend Tom runs a café, and has an AI assistant of his own. "Forget breathing," he says. "Offer yours a £20 tip. Mine went from 20 right out of 40 to 28. That's 20 points!" You reach for the chance ruler.
+
+:::: path copy "Thank you, I'll try it tonight"
+That evening the tip scores 25 of 40, against 21 without it, a gain of 10 points. The next morning it scores 20, against 22 without it, a loss of 5. You have seen this film before.
+
+**What you take with you:** 20 points lies inside the light band of Figure 1.12, so Tom's result could be chance. So could both of yours.
+::::
+
+:::: path drop "It's inside the two bands, so it doesn't work"
+Tom looks hurt. "How do you know?" he asks. You look at the ruler again, and you do not know. His gain is 20 ÷ 11.2 = 1.8 standard errors. Chance could have made it, but so could a tip that really helps.
+
+**What you take with you:** a small test that shows nothing clear has not shown that there is nothing there.
+::::
+
+:::: path ask "How did you test it?" | analyst
+"Properly!" says Tom. "Forty questions, once with the tip and once without." You ask whether he tried anything else. "Oh, lots. Capital letters, flattery, a sad story about my cat. About eight other things. The tip was the only one worth mentioning."
+
+**What you take with you:** the best of nine tries is bound to look good. It is the third kind of bias from Section 3, and it comes back in Section 7.
+::::
+:::::
+
 ::: sitting End of sitting 1
-This is a good place to stop. We have seen that an AI assistant is stochastic: it picks its words by chance, so a score moves from run to run. We have seen that a gain on 40 questions typically moves by about 11 points when nothing has changed, and that more than 22 points would be unusual. Take a break, and come back for sitting 2 (about 39 minutes). It gives you a sharper test, the code to run it, and a change that really does help Maya.
+This is a good place to stop. We have seen that an AI assistant is stochastic: it picks its words by chance, so a score moves from run to run. We have seen that a gain on 40 questions typically moves by about 11 points when nothing has changed, and that more than 22 points would be unusual. Take a break, and come back for sitting 2 (about 40 minutes). It gives you a sharper test, the code to run it, and a change that really does help Maya.
 :::
 
 # Sitting 2
@@ -611,9 +655,33 @@ With 21 of 40 right in the old run, the new run needs **31 of 40 right**. That i
 :::
 ::::
 
-## 7. A change that really works | 12 min
+## 7. A change that really works | 13 min
 
-Maya is a little disappointed, but she has one more idea. Instead of asking her assistant to breathe, she asks it to do something useful: "Work through the problem step by step". She makes ten comparisons, just as before, so each version of the assistant gives 40 × 10 = 400 answers. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
+Maya is a little disappointed, but she has one more idea. Instead of asking her assistant to breathe, she will ask it to do something useful: "Work through the problem step by step". This time she plans the test before she runs it.
+
+::::: choice plan You are Maya again. How do you test the new idea?
+You have a free weekend. That is enough time to give the 40 sums to your assistant about 20 times.
+
+:::: path once Test it once tonight, and decide
+The new instruction gets 26 of the 40 sums right, and the plain assistant gets 21. That is a gain of 12.5 points, or 1.1 standard errors. It looks good, and so did the first evening. You are back where you started.
+
+**What you take with you:** a real improvement and a passing one can look the same in a single test.
+::::
+
+:::: path ten Test this one idea ten times, with and without | analyst
+You decide in advance to make ten comparisons and to count all of them, whatever they show. It takes the whole weekend, and it is one idea only. But at the end you will have 400 answers from each version instead of 40.
+
+**What you take with you:** deciding on the number of runs before you start protects you from stopping at a good moment. Maya chooses this path too, so read on to see what she finds.
+::::
+
+:::: path many Test ten different ideas, once each
+You collect ten ideas and give each one a single run. Suppose that nine of them do nothing, and only "step by step" really helps. You crown the one with the highest score. In our simulation, the best of the nine useless ideas scored at least as high as the one that works in 493 of 1,000 attempts, so you may well crown the wrong one.
+
+**What you take with you:** many small tests find a winner every time, but often not the right one.
+::::
+:::::
+
+She makes ten comparisons, just as before, so each version of the assistant gives 40 × 10 = 400 answers. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
 
 The number should look familiar. It is almost the same gain as on that first evening. The difference is that it now rests on 400 answers from each version instead of 40. To show that difference, a gain should always be reported with an error bar.
 
@@ -830,6 +898,14 @@ We began with a puzzle: the same four words made Maya's assistant look 15 points
 - An error bar shows the range of true gains that fit your data. If it includes zero, the change may do nothing.
 
 **So which result should Maya believe?** Neither of them alone. Her ten comparisons together show no sign that the four words help, so she takes them out. She keeps "Work through the problem step by step", which has earned its place.
+
+You made some decisions of your own along the way. Here they are, beside what an experienced analyst would probably do.
+
+::: story
+1. **After the first two results.** Run the same comparison again before anything else. It costs one evening, and it shows how far the score moves by itself. A longer test comes next, once you know how long it needs to be.
+2. **When Tom brings good news.** Ask how it was tested, and what else was tried. The answers often tell you more than the result does.
+3. **When there is one idea left.** Decide on the number of runs first, spend them all on that idea, and count every one.
+:::
 
 ::: key Use it on Monday
 The next time somebody shows you that a change made an AI system better:

@@ -57,6 +57,13 @@ def shuffles(ns, new, old, times=2000):
     return out
 
 
+def ten_ideas(times=1000):
+    """The third choice, "test ten ideas, once each": how often the best of nine useless ideas scores at least as high as "step by step"."""
+    dice = random.Random(1)
+    run = lambda idea: sum(dice.random() < chance(q, idea) for q in range(40))
+    return sum(run("steps") <= max(run("breath") for _ in range(9)) for _ in range(times))
+
+
 def compute():
     ns = namespace()
     order200 = ORDER + list(range(11, 201))
