@@ -93,6 +93,10 @@ ok("quiz", near(9 / 11, .8, 1))
 m1 = [int(x) for x in re.findall(r"^\| \d+\. .*? \| (\d+) \|$", SRC, re.M)]; heads = [int(x) for x in re.findall(r"^## \d+\. .*? \| (\d+) min$", SRC, re.M)]
 ok("the time budget adds up", m1 == heads and sum(m1[:4]) == 34 and sum(m1[4:]) == 40)
 says("about 34 minutes, then about 40", "**34**", "**40**", "sitting 2 (about 40 minutes)")
+# the exact sentence under each definition, and the numbers of the plain-style text (stop 4 above all)
+ok("each technical term has its exact sentence", all("**Precisely:**" in re.search(r"^::: term #%s .*?^:::$" % k, SRC, re.M | re.S)[0] for k in ("deterministic", "stochastic", "prompt", "lm", "token", "sampling", "temperature", "rate", "variation", "se", "perm", "sd", "bar")))
+ok("numbers in the exact sentences", near(100 * 15 / 52.5, 29, 0) and near(math.sqrt(.26 * .74 / 2000), .01, 2) and near(2 * (1 - NormalDist().cdf(2)), .046, 3)); says("15\\div52.5=29\\%", "standard error of about 0.01", "about 0.046")
+ok("a gain moves by 4 to 5 sums of 40, and one score by about 3", 4 < 11.2 / 2.5 < 5 and round(7.9 / 2.5) == 3 and near(100 * math.sqrt(2 * .565 * .435 / 40), 11.1, 1)); says("between 4 and 5 sums out of 40", "or about 3 sums out of 40", "10.6 points in Figure 1.10, where the same success rate of 0.565 gives 11.1")
 # the short stops
 ends = re.split(r"^::::: stop ", SRC, flags=re.M)[1:]; ends = [e.split("\n:::::", 1)[0] for e in ends]
 ok("nine stops, each with three lines and the shop", len(ends) == 9 and all(len(re.findall(r"^- (?!.* :: )", e, re.M)) == 3 and "**In the shop.**" in e for e in ends)); says("Nine short stops")

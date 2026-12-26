@@ -80,9 +80,11 @@ Maya's bicycle shop has an AI assistant on its website that does sums for custom
 A gain is counted in percentage points, or points for short: from 21 to 27 of 40 is from 52.5% to 67.5%, which is 15 points. Nothing changed overnight. The assistant is **stochastic**: chance plays a part in every answer, so a score is one draw from a distribution. The chapter asks how large a gain chance alone can produce, and answers it with a standard error, a shuffle test (also called a permutation test) and an error bar.
 :::
 
-Here is the whole story, one step at a time. Maya sells refurbished bicycles from a small shop and its website. An **AI assistant**, a program that you write to in ordinary words and that writes back, answers her customers' everyday sums on the website: what is 15% off £240, and what do two tyres and a pump come to?
+One evening, after closing her bicycle shop, Maya reads that four extra words make AI better at maths. The words are "Take a deep breath". She has a good reason to care.
 
-One evening Maya reads that four extra words, "Take a deep breath", make AI better at maths. She decides to find out. She has a test of 40 sums, and she knows the correct answer to each one. She gives all 40 to her assistant, and it gets 21 of them right. Then she adds the four words to the assistant's instructions and gives it the same 40 sums again. This time it gets 27 right. Maya is delighted.
+Her shop's website has an **AI assistant**, a program that you write to in ordinary words and that writes back. It answers her customers' everyday sums: what is 15% off £240, and what do two tyres and a pump come to? When it gets a sum wrong, a customer is told a wrong price.
+
+So she decides to find out. She has a test of 40 sums, and she knows the correct answer to each one. She gives all 40 to her assistant, and it gets 21 of them right. Then she adds the four words to the assistant's instructions and gives it the same 40 sums again. This time it gets 27 right. Maya is delighted.
 
 The next morning she repeats both tests to show her brother. Without the four words, the assistant now gets 22 of the 40 sums right. With them, it gets only 20. Nobody has changed anything overnight.
 
@@ -94,22 +96,24 @@ The sums are the same, the assistant is the same, and so are the four words. So 
 
 ### What is at stake in the shop
 
-Maya wants the right answer because a wrong price costs her something. Take a bicycle that costs £240, with 15% off. The right price is £204, and the assistant sounds equally sure whatever it says.
+A bicycle costs £240, and there is 15% off. The right price is £204. When Maya's assistant gives another price, it sounds just as sure of itself.
 
 ::: widget stake
 :::
 
-Nobody tells her when this happens. The customer who was told £216 simply does not come back.
+Nobody tells Maya when this happens. The customer who was told £216 simply does not come back.
 
 The 40 sums in Maya's test are hard ones. Suppose that 40 customers a week ask something just as hard. If the first evening is right, the plain assistant tells 19 of them a wrong price, and the four words bring that down to 13. Six fewer customers a week would be told a wrong price. If the next morning is right, the four words make things slightly worse.
 
-So this is not a puzzle about sums. If Maya keeps the four words and they do nothing, she will believe that she has solved a problem that she still has.
+So this is not a puzzle about sums. If Maya keeps four words that do nothing, she will believe that she has solved a problem that she still has.
 
 ### Why this matters beyond Maya's shop
 
-The same question comes up in companies, hospitals, universities and public services. People there write instructions for AI, build small AI helpers called *agents*, and collect them in shared libraries so that colleagues can use them. The aim is a good one: solve a problem once, and save everybody else the time. But many people worry about the results. If a hundred colleagues use the same instructions, will they all get work of the same standard?
+The same question comes up in companies, hospitals, universities and public services. People there write instructions for AI, build small AI helpers called *agents*, and share them so that colleagues can use them. The aim is a good one: solve a problem once, and save everybody else the time. But if a hundred colleagues use the same instructions, will they all get work of the same standard?
 
-The worry is reasonable, because an AI assistant is not like most of the software we are used to. A calculator is **deterministic**: the same input always gives the same output. Most AI assistants are **stochastic**: chance plays a part, so the same input can give different outputs. That does not make them useless. It does mean that one good result is not enough to go on, whether you are choosing four words for a shop or instructions for a whole company.
+It is a reasonable worry. A calculator gives the same answer to the same sum, today and next year. Most of the software we are used to works like that, and the word for it is **deterministic**. Most AI assistants are different. Chance plays a part in what they write, so the same question can get a different answer. The word for that is **stochastic**.
+
+That does not make them useless. It does mean that one good result is not enough to go on, whether you are choosing four words for a shop or instructions for a whole company.
 
 :::: pill watch ch01-v1 Deterministic or stochastic? | 1.5 min
 ::: video ch01-v1
@@ -124,10 +128,14 @@ A computer program that you write to in ordinary words, and that writes back. Ma
 
 ::: term #deterministic Deterministic
 A system is **deterministic** when the same input always gives the same output. *Picture:* a calculator. Type 240 × 15% today or next year, and it shows 36.
+
+**Precisely:** the output of a deterministic system is a function of its input. Repeating it on the same input adds no information, because the variance between repeats is zero.
 :::
 
 ::: term #stochastic Stochastic
 A system is **stochastic** when chance plays a part, so that the same input can give different outputs. *Picture:* rolling a die. You throw it in the same way, and the number keeps changing.
+
+**Precisely:** the output of a stochastic system is a random variable. For a given input, each output is a draw from a probability distribution, and we learn about that distribution by repeating.
 :::
 
 ::: fig kinds
@@ -146,7 +154,9 @@ Maya's puzzle may not be yours. Think of a claim you have heard, about anything:
 
 ### What you will learn
 
-You have probably been in Maya's position. Some new wording, a new model or a new setting looks better the first time you try it, and you have to decide whether to keep it. This chapter gives you a way to decide. It assumes nothing about AI or statistics beyond averages and percentages. If you already know some statistics, look for two pills near the end of each stop. *Challenge* asks a question of the kind that comes up at work. *Harder challenge* gives you a result to work on, and is meant for readers who analyse data. Both have full solutions, and no later section depends on them.
+You have probably been in Maya's position. Some new wording, a new model or a new setting looks better the first time you try it, and you have to decide whether to keep it. This chapter gives you a way to decide. All you need to begin with is averages and percentages.
+
+If you already know some statistics, tap the word *Precisely* under a definition to read the exact version. Look also for two pills near the end of each stop. *Challenge* asks a question of the kind that comes up at work, and *Harder challenge* gives you a result to work on. Both have full solutions, and no later section depends on them.
 
 ::: key Learning outcomes
 By the end of this chapter you should be able to:
@@ -159,11 +169,11 @@ By the end of this chapter you should be able to:
 ::: aside Where the numbers come from
 Maya, her shop and her assistant are invented for teaching. The assistant's results come from a computer simulation, and no real AI model was tested for this chapter. We built the simulation, so we know the truth about each change Maya tries, and at the end we can check whether our methods found it.
 
-We chose Maya's first evening on purpose. It is an evening on which chance happened to produce a large gain, and that is how such claims reach us in real life. Somebody whose first test shows a big improvement tells everyone about it. Somebody whose first test shows nothing usually says nothing. The published studies in Section 8 are real.
+We chose Maya's first evening on purpose, because chance happened to produce a large gain that day. That is how such claims reach us in real life. Somebody whose first test shows a big improvement tells everyone about it. Somebody whose first test shows nothing usually says nothing. The published studies in Section 8 are real.
 :::
 
 :::: pill deep sim How the simulation works | 1 min
-Each of the 40 questions has its own probability of a right answer from the plain assistant, drawn once between 30% and 95% and then kept. In every run, the computer draws a random number for each question and marks the answer right if the number falls below that probability. "Take a deep breath", "please", the tip and the expert instruction leave every probability exactly as it was. "Step by step" raises each one, by 11.9 points on average. The full code is in the chapter notebook.
+Each of the 40 questions has its own probability of a right answer from the plain assistant, drawn once between 30% and 95% and then kept. In every run, the computer draws a random number for each question and marks the answer right if the number falls below that probability. "Take a deep breath", "please", the tip and the expert instruction leave every probability exactly as it was. "Step by step" raises each one, by 11.9 points on average. All the ten-run comparisons use the same ten runs of the plain assistant. The full code is in the chapter notebook.
 
 In the warning box of Section 7, the plain assistant takes the test once and each of the four tricks takes it once, so all four are compared with the same plain run.
 ::::
@@ -300,14 +310,14 @@ $$E[X]=\sum_i p_i,\qquad \mathrm{Var}(X)=\sum_i p_i(1-p_i)\le n\,\bar p\,(1-\bar
 where $\bar p$ is the average of the $p_i$. A change to the prompt matters only if it moves the $p_i$. We never see them. We see $X$, once per run.
 :::
 
-With the four words added, Maya's assistant got 27 of the 40 sums right one evening, and only 20 of the same 40 the next morning. To see how that can happen, we follow a single question from the moment a customer sends it.
+It is nine in the evening, and a customer writes to Maya's shop: "The bicycle costs £240 and there is 15% off. What do I pay?" The right answer is £204, because 15% of 240 is 36, and 240 minus 36 is 204. Most people who ask are told £204. Now and then, somebody is told £216.
 
-The customer writes: "The bicycle costs £240 and there is 15% off. What do I pay?" The correct answer is £204, because 15% of 240 is 36, and 240 minus 36 is 204. The assistant answers in four steps.
+How can the same question get two different answers? To find out, we follow it from the moment the customer sends it. The answer is made in four steps.
 
-1. **It is given a prompt.** The prompt is all the text the assistant reads before it answers: the instructions Maya wrote, followed by the customer's question.
-2. **A language model works out what could come next.** This is the program inside the assistant. It does not give one answer. It gives a list of possible next pieces of text, and says how likely each one is.
-3. **The answer grows one token at a time.** A token is one such piece: a word, part of a word, a number or a punctuation mark.
-4. **Each token is picked by chance.** The likeliest token is picked most often, but not always. This is called **sampling**, and a setting called the **temperature** decides how often an unlikely token gets through.
+1. The assistant is given a **prompt**. That is all the text it reads before it answers: the instructions Maya wrote, followed by the customer's question.
+2. A program inside the assistant works out what could come next. This program is called a **language model**. It does not give one answer. It gives a list of possible next pieces of text, and says how likely each one is.
+3. The answer grows one piece at a time. Each piece is a **token**: a word, part of a word, a number or a punctuation mark.
+4. Each token is picked by chance. The likeliest one is picked most often, but not always. This is called **sampling**, and a setting called the **temperature** decides how often an unlikely token gets through.
 
 :::: pill watch ch01-v3 How an assistant writes an answer | 1.25 min
 ::: video ch01-v3
@@ -318,6 +328,8 @@ The customer writes: "The bicycle costs £240 and there is 15% off. What do I pa
 :::: pill new words2 New words, with pictures: prompt, language model, token | 2 min
 ::: term #prompt Prompt
 All the text an assistant is given before it answers. It holds the standing instructions written by the owner, followed by the customer's question. *Picture:* the note on the counter that a new shop assistant reads before serving anyone.
+
+**Precisely:** the prompt is the sequence of tokens on which the model's predictions are conditioned. It includes the standing instructions, often called the *system prompt*, and any earlier turns of the conversation.
 :::
 
 ::: fig prompt
@@ -326,6 +338,8 @@ All the text an assistant is given before it answers. It holds the standing inst
 
 ::: term #lm Language model
 The program inside an AI assistant. Given some text, it works out how likely each possible next piece of text is. Large ones are called **large language models**, or **LLMs**. *Picture:* the suggestions above the keyboard on your phone, made by a program that has read a great deal more.
+
+**Precisely:** a language model of this kind gives a probability distribution over the next token, conditional on all the tokens before it. Its parameters are estimated from a very large collection of text.
 :::
 
 ::: fig lm
@@ -334,6 +348,8 @@ The program inside an AI assistant. Given some text, it works out how likely eac
 
 ::: term #token Token
 One piece of text, as a language model sees it: a word, part of a word, a number or a punctuation mark. *Picture:* the tiles in a word game, laid down one after another.
+
+**Precisely:** a token is an entry in the model's fixed vocabulary, which usually holds tens or hundreds of thousands of them. The vocabulary is learnt from text before the model itself is trained.
 :::
 
 ::: fig tokens
@@ -352,10 +368,14 @@ If the wheel stops on "36", the rest of the answer goes well. If it stops on "24
 :::: pill new words2b New words: sampling and temperature | 0.5 min
 ::: term #sampling Sampling
 Choosing the next [token](#def-token) at random, according to its probability. *Picture:* spinning a prize wheel on which some slices are much wider than others.
+
+**Precisely:** each token is a draw from the model's conditional distribution for that position. The draw then becomes part of the text on which the next distribution is conditioned, so an early mistake can carry forward.
 :::
 
 ::: term #temperature Temperature
 A setting that controls how much chance is allowed when the assistant picks a token. At a low temperature the likeliest token wins almost every time. At a high temperature unlikely tokens are picked more often. *Picture:* a dial that makes the narrow slices of the wheel wider.
+
+**Precisely:** at temperature $T$, the probability of token $i$ is proportional to $P_i(1)^{1/T}$, where $P_i(1)$ is its probability at temperature 1. As $T$ falls to zero, all the probability moves to the likeliest token.
 :::
 ::::
 
@@ -406,7 +426,7 @@ Maya's assistant can do better one day and worse the next, with nothing changed.
 
 ### What Maya can see, and what she cannot
 
-The four extra words change the prompt, and so they may change the probabilities of the tokens that follow. If they help, they raise the probability of a right answer. But Maya cannot see the probabilities. She sees only how many answers came out right.
+Maya never sees the wheel. She sees only how many answers came out right. The four extra words change the prompt, so they may also change the wheel. If they help, the slice for a right answer grows. Her score is the only clue she has.
 
 ::: fig iceberg
 **Figure 1.8** The score and what lies beneath it. *Reading guide:* the part above the water is what Maya can see, which is the score of one test. The part below the water is hidden from her: the probability of a right answer for each question, and the part that chance played that evening. *To remember it:* a score is the visible tip, and chance is hidden underneath.
@@ -544,7 +564,9 @@ Repeat the comparison 200 times and change nothing. The gains average −0.7 poi
 Repeating averages out chance. It does not remove bias: easier questions for one version, kinder marking, or stopping when the result looks good.
 :::
 
-The simplest way to find out how much of a result is chance is to do the same thing again, change nothing, and see how far the result moves. You may have done this with bathroom scales: step off, step on again, and the number is a little different, although you are not.
+Step on the bathroom scales, step off, and step on again. The number is a little different, although you are not. That small change tells you how much the reading moves by itself.
+
+Maya can do the same with her test. She gives it again, changes nothing, and sees how far the score moves. It is the simplest way to find out how much of a result is chance.
 
 :::: pill watch ch01-v4 Do it again, and see how far it moves | 1 min
 ::: video ch01-v4
@@ -552,7 +574,7 @@ The simplest way to find out how much of a result is chance is to do the same th
 :::
 ::::
 
-We need two words to describe what we see. A **test run** is one pass through all 40 questions. The **gain** is the share of right answers in the new run minus the share in the old one, in *percentage points*, or *points* for short.
+Two words help us to describe what she sees. One pass through all 40 questions is a **test run**. The difference between two runs is the **gain**: the share of right answers in the new run minus the share in the old one. We count it in *percentage points*, or *points* for short.
 
 ::: fig gain
 **Figure 1.9** Maya's gain on the first evening. *Reading guide:* each strip is one test run of 40 questions, and the filled part is the share she got right. Without the four words it is 21 ÷ 40 = 52.5%. With them it is 27 ÷ 40 = 67.5%. The bracket marks the difference: 67.5 − 52.5 = 15 points. *To remember it:* a gain above zero means the new version scored higher, and a gain below zero means it scored lower.
@@ -567,10 +589,14 @@ One pass through all the test questions, with one answer to each. Maya's evening
 
 ::: term #rate Success rate and gain
 The **success rate** is the share of questions answered correctly in a run. The **gain** is the new success rate minus the old one, in **percentage points**, or *points* for short. *Picture:* the difference between two exam marks.
+
+**Precisely:** the gain is an absolute difference between two proportions, multiplied by 100. From 52.5% to 67.5% is a gain of 15 points. The relative increase is $15\div52.5=29\%$, which sounds larger and describes the same result.
 :::
 
 ::: term #variation Run-to-run variation
 How much a result changes when you repeat it and change nothing. *Picture:* stepping on and off the bathroom scales and getting a slightly different weight each time.
+
+**Precisely:** run-to-run variation is the sampling variability of the score when the questions stay the same. If question $i$ is answered correctly with probability $p_i$, independently of the others, the number of right answers has variance $\sum_i p_i(1-p_i)$.
 :::
 ::::
 
@@ -604,7 +630,9 @@ Maya cannot know that. She has only her scores, and so will you when you test an
 
 ### Chance is not the same as bias
 
-Chance pushes a result up one day and down the next. **Bias** is an error that pushes results in the same direction every time, like bathroom scales that always show two kilograms too much. Repeating a test averages out chance. It does not remove bias.
+Bathroom scales can mislead you in two ways. They can show a little too much one day and a little too little the next. That is chance. Or they can show two kilograms too much every time. An error that pushes every result in the same direction is called **bias**.
+
+Repeating a test averages out chance. It does not remove bias.
 
 ::: fig bias
 **Figure 1.11** Chance and bias on a target. *Reading guide:* the centre of each target is the truth, and each dot is one result. On the left, chance scatters the dots around the centre, so their average is close to the truth. On the right, the dots are close together but all pulled to one side, so their average is wrong. *To remember it:* chance scatters, bias shifts.
@@ -724,12 +752,20 @@ $$\mathrm{SE}_{\text{gain}}=100\times\sqrt{\frac{2\,p\,(1-p)}{n}}.$$
 With $p=0.525$ and $n=40$ this is 11.2 points. Maya's 15 points is 1.34 standard errors, well inside two. Because both runs use the same questions, the formula errs slightly on the safe side.
 :::
 
-A simulation can repeat Maya's comparison 200 times, but Maya cannot. With a real assistant every run costs time and money. Fortunately, a short formula tells her roughly how far a score moves by chance, using a single run. We take it in three steps: the idea, the formula, and a rule for using it.
+In the evening, Maya's assistant got 21 sums right out of 40. The next morning it got 22, with the same instructions and the same sums. A score moves a little by itself.
 
-### The idea: the standard error
+With the four words, the evening score was 27, a gain of 15 points. Could a gain like that also turn up by itself?
+
+She could repeat the whole test 200 times to find out, but every run costs time and money. Fortunately, one run is enough to work out roughly how far a score moves by chance. We take it in three steps: the idea, the formula, and a rule for using it.
+
+### The idea: how far from the truth is one score?
+
+If Maya could go on asking new sums for ever, she would know exactly how often her assistant is right. A score from only 40 questions usually misses that number, sometimes above and sometimes below. How far it usually misses is called the **standard error**.
 
 ::: term #se Standard error
-The **true success rate** is the one you would get from an endless test on new questions like yours. One test run gives a score a little above it or a little below. The **standard error**, written **SE**, is the typical distance between the score of a run and that true value. *Picture:* how far the needle on the bathroom scales usually is from your true weight.
+The **true success rate** is the one you would get from an endless test on new questions like yours. The **standard error**, written **SE**, is the typical distance between the score of one run and that true value. *Picture:* how far one reading on the bathroom scales usually lands from the average of a great many readings.
+
+**Precisely:** the standard error of a success rate is the standard deviation of that rate over repeated tests of the same size, each on a new random sample of questions. It measures the sampling variability of the rate. Maya asks the same 40 questions each time, so her own scores vary slightly less.
 :::
 
 :::: pill watch ch01-v6 The standard error | 1 min
@@ -740,19 +776,25 @@ The **true success rate** is the one you would get from an endless test on new q
 
 ### The formula
 
-If you would rather not work with formulas, read the sentence after each one and go on. Later you need only one number from them: with Maya's 40 questions, chance alone typically moves a gain by about 11 points.
+If you would rather not work with formulas, read the sentence after each one and go on. To follow the story you need only one number from them: with Maya's 40 questions, chance alone typically moves a gain by about 11 points.
 
-The formula uses two numbers that Maya already has: $n$, the number of questions in the run, and $p$, the success rate written as a fraction between 0 and 1. For her run without the four words, $n=40$ and $p=21\div40=0.525$. The standard error of one score, in points, is
+Two things decide how far a score moves. The first is the **number of questions**: one unexpected answer changes a score a good deal in a test of 10, and hardly at all in a test of 1,000. The second is the **success rate**. An assistant that is always right gets the same score every time, and one that is right about half the time has the most room to move.
+
+Maya already has both numbers. She asked $n=40$ questions, and her success rate without the four words, written as a fraction between 0 and 1, was $p=21\div40=0.525$. The standard error of one score, in points, is
 
 $$\mathrm{SE}=100\times\sqrt{\frac{p\,(1-p)}{n}}.\tag{1.1}$$
 
 Read (1.1) as: "multiply the share right by the share wrong, divide by the number of questions, take the square root, and turn the result into points". The number of questions is on the bottom of the fraction, so more questions make the standard error smaller.
 
-A gain compares two runs, and both of them move. Its standard error is therefore larger than that of one run, by a factor of $\sqrt2\approx1.41$:
+For Maya's score, (1.1) gives 7.9 points, or about 3 sums out of 40. She got 21 right that evening, and 18 or 24 would have been no surprise.
 
-$$\mathrm{SE}_{\text{gain}}=\sqrt2\times\mathrm{SE}.\tag{1.2}$$
+A gain compares two scores, and both of them move. On some evenings the assistant does a little worse than usual without the four words and a little better with them. The gap then looks large although nothing has improved. So a gain moves more than one score does. It does not move twice as much, because on other evenings both scores move the same way and the gap hardly changes:
 
-With Maya's numbers, (1.1) gives 7.9 points for one score and (1.2) gives 11.2 points for a gain. In other words, when nothing has changed at all, a comparison on 40 questions typically shows a gain or a loss of about 11 points. Maya's 15 points is only $15\div11.2=1.34$ times that size.
+$$\mathrm{SE}_{\text{gain}}=\sqrt2\times\mathrm{SE}\approx1.41\times\mathrm{SE}.\tag{1.2}$$
+
+This is the **standard error of a gain**. For Maya's test it is 11.2 points, or between 4 and 5 sums out of 40. That is how far chance typically moves a gain when nothing has changed at all. Her 15 points is $15\div11.2=1.34$ standard errors.
+
+**Precisely:** for two independent runs of $n$ questions with the same true success rate $p$, the variances add, so the standard error of the gain is $100\times\sqrt{2\,p\,(1-p)\div n}$. Maya's two runs share their 40 questions. Part of the variation is then common to both and cancels, so the formula errs slightly on the safe side. Chapter 3 compares such runs question by question.
 
 :::: pill watch ch01-v7 The formula, one piece at a time | 1 min
 ::: video ch01-v7
@@ -775,7 +817,7 @@ With Maya's numbers, (1.1) gives 7.9 points for one score and (1.2) gives 11.2 p
 :::
 
 ::: check
-Figure 1.10, in stop 3, lets us check the formula. It repeats Maya's comparison 200 times with nothing changed. The 200 gains have a typical size of 10.6 points, close to the 11.2 we worked out by hand from a single run.
+Figure 1.10, in stop 3, lets us check the formula. It repeats Maya's comparison 200 times, in a simulation that we built so that the four words do nothing. The 200 gains have a typical size of 10.6 points, close to the 11.2 we worked out by hand from a single run.
 :::
 
 :::: pill deep se Where the formula comes from, and why it errs on the safe side | 1 min
@@ -783,15 +825,17 @@ Give each answer the value 1 if it is right and 0 if it is wrong. If a fraction 
 
 For a gain, the variances of the two runs add up: $\mathrm{SE}^2+\mathrm{SE}^2=2\,\mathrm{SE}^2$. The square root of that is $\sqrt2\times\mathrm{SE}$, which is (1.2).
 
-The formula for the standard error of a score treats the 40 questions as a fresh sample each time. Maya reuses the same 40, and some are always easy or always hard, so her score moves a little less than the formula says: 7.2 points instead of 7.8. The formula errs on the safe side.
+The formula for the standard error of a score treats the 40 questions as a fresh sample each time. Maya reuses the same 40, and some are always easy or always hard, so her score moves a little less than the formula says. With the success rate over ten runs, 0.565, it is 7.2 points instead of 7.8. A gain behaves in the same way: 10.6 points in Figure 1.10, where the same success rate of 0.565 gives 11.1. The formula errs on the safe side.
 ::::
 
-### The rule: two standard errors
+### The rule: when should Maya take notice?
 
-How many standard errors should make us take notice? In the 200 comparisons of Figure 1.10 nothing had changed, so every gain was made by chance. One standard error either side of zero is about 11 points, and 142 of the 200 gains lie within it. Two standard errors is about 22 points, and 192 of the 200 lie within it. Only 8 lie outside.
+How many standard errors should make Maya take notice? The 200 comparisons of Figure 1.10 suggest an answer. The four words do nothing in that simulation, so chance made every gain. One standard error is about 11 points, and 142 of the 200 gains lie within it, above zero or below. Two standard errors is about 22 points, and 192 of the 200 lie within it. Only 8 lie outside.
 
 ::: key The two-standard-error rule
 When nothing has changed, chance alone rarely produces a gain of **more than two standard errors**. It happens in about one comparison in twenty, counting gains and losses together. A gain inside two standard errors may be chance. A gain well outside them deserves your attention.
+
+**Precisely:** if the true gain is zero, and the two runs are independent and not very small, the observed gain is approximately normal with mean 0 and standard deviation $\mathrm{SE}_{\text{gain}}$. It falls outside $\pm2\,\mathrm{SE}_{\text{gain}}$ with probability of about 0.046, and outside $\pm1.96\,\mathrm{SE}_{\text{gain}}$ with probability 0.05. When both runs share their questions, as Maya's do, these probabilities are slightly smaller.
 :::
 
 :::: pill watch ch01-v8 How large is too large for chance? | 0.75 min
@@ -800,10 +844,10 @@ When nothing has changed, chance alone rarely produces a gain of **more than two
 :::
 ::::
 
-Figure 1.12 turns the rule into a ruler that you can hold against any result from a test like Maya's.
+Figure 1.12 turns the rule into a **chance ruler** that you can hold against any result from a test like Maya's.
 
 ::: fig ruler
-**Figure 1.12** The chance ruler for a comparison on 40 questions. *Reading guide:* the line shows the gain in points, drawn to scale. The dark band is one standard error on either side of zero, and the light band is two. *To remember it:* on 40 questions, anything under about 22 points could easily be chance.
+**Figure 1.12** The chance ruler for a comparison on 40 questions. *Reading guide:* the line shows the gain in points, drawn to scale. The dark band is one standard error on either side of zero, and the light band is two. *To remember it:* on 40 questions, a gain of less than about 22 points may well be chance.
 :::
 
 Maya's evening (+15) and her next morning (−5) both lie inside the bands, where chance is an easy explanation. That does not prove that the four words are useless. It means that a test of this size cannot tell, one way or the other.
@@ -970,11 +1014,11 @@ This is a two-sided permutation test on the gap between two runs. Pool the 80 an
 The verdict is that one evening gives no good reason to believe in the four words. It does not show that they do nothing.
 :::
 
-Welcome back. In sitting 1 we found that chance could easily have made Maya's gain of 15 points. The ruler in Figure 1.12 is quick, but it is only a rule of thumb. In this section we ask the question directly: if the four words did nothing, how often would we see a gap as large as Maya's?
+Welcome back. Suppose that the four words do nothing at all. How often would chance still give Maya a gap as large as the one on her first evening? The chance ruler in Figure 1.12 gave a quick answer: a gain of 15 points lies well inside what chance can do. A pack of cards gives a sharper one.
 
-Think of Maya's first evening as a pack of 80 cards, one for each answer. On each card is written "right" or "wrong". Without the four words 21 answers were right, and with them 27, so 21 + 27 = 48 cards say "right" and the other 32 say "wrong". The cards lie in two piles of 40, labelled "without the four words" and "with the four words".
+Write each answer from that evening on a card. There are 80 cards, and each one says "right" or "wrong". Without the four words 21 answers were right, and with them 27, so 21 + 27 = 48 cards say "right" and the other 32 say "wrong". The cards lie in two piles of 40, labelled "without the four words" and "with the four words".
 
-Here is the key step. If the four words do nothing, the labels on the piles mean nothing either. Any card could just as well have landed in the other pile. So we may gather up all 80 cards, shuffle them, and deal two new piles of 40. Whatever gap appears between the new piles was made by shuffling, and by nothing else.
+Here is the key step. If the four words do nothing, the labels on the piles mean nothing either. Any card could just as well have landed in the other pile. So we may gather up all 80 cards, shuffle them, and deal two new piles of 40. Whatever gap appears between the new piles was made by shuffling, and by nothing else. Do that many times, and you see what chance can do.
 
 ::: fig idea
 **Figure 1.13** The shuffle test. *Reading guide:* start at the top with Maya's two piles. Gather the cards, shuffle them, deal two new piles, and write down the gap between them. Then go round again, many times. *To remember it:* if the labels mean nothing, shuffling them changes nothing that matters.
@@ -988,6 +1032,8 @@ Here is the key step. If the four words do nothing, the labels on the piles mean
 
 ::: term #perm Shuffle test and p-value
 A **shuffle test** mixes the results of two runs, deals them into two new groups many times, and counts how often the gap is at least as large as the real one, in either direction. That share is called the **p-value**. A small p-value means that chance alone rarely makes such a gap. *Picture:* dealing the same pack of cards again and again to see how uneven two hands can be. Statisticians call it a **permutation test**.
+
+**Precisely:** the test takes as its null hypothesis that the labels "old" and "new" are exchangeable. The p-value is the probability, under that hypothesis, of a gap at least as large as the observed one in absolute value. A share of 0.26 from 2,000 random shuffles estimates it with a standard error of about 0.01.
 :::
 
 :::: activity Activity 4. Shuffle the cards | 2 min
@@ -1154,7 +1200,7 @@ Shuffling the same answers again tells you the same thing again. Only new answer
 Cell 1 holds Maya's ten comparisons, with an average gain of −0.75 points. Cell 2 compares the formula (11.1 points) with the spread of her ten gains (9.7 points). Cell 3 is the shuffle test, as a function that you can reuse. If 21 of 40 are right in the old run, the new run needs 31 of 40 to bring the p-value below 0.05.
 :::
 
-We now have everything Maya needs. The next step is to put it into a few lines of code, so that she (and you) can check any comparison in seconds. There are three short cells here, and a fourth in Section 7. If you would rather not read code, read what each cell prints and the paragraph after it.
+Nobody wants to shuffle 80 cards 2,000 times by hand. A computer does it in a moment, and the code is short enough to read. With three short cells here, and a fourth in Section 7, Maya can check any comparison like hers, and so can you. If you would rather not read code, read what each cell prints and the paragraph after it.
 
 1. **Choose Python or R** with the tabs at the top of any cell. The whole page follows your choice.
 2. **Press play** to run a cell.
@@ -1223,6 +1269,8 @@ note stdev(gains) | sd(gains) :: The standard deviation: the typical distance of
 :::: pill new sd New words: standard deviation, and how it differs from standard error | 0.5 min
 ::: term #sd Standard deviation
 The typical distance of a set of numbers from their own average. *Picture:* how widely a handful of coins lands when you drop them. We *measure* the standard deviation of Maya's ten gains, because she really made ten comparisons. We *work out* the standard error from a formula, before anybody repeats anything. When the formula suits the situation the two should be close, and here they are 9.7 and 11.1 points.
+
+**Precisely:** the sample standard deviation of $x_1,\dots,x_n$ is $s=\sqrt{\sum_i(x_i-\bar x)^2\div(n-1)}$. We divide by $n-1$ because the average $\bar x$ was worked out from the same numbers. The standard deviation of an estimate over repeated samples is what we call its standard error.
 :::
 ::::
 
@@ -1426,14 +1474,18 @@ Suppose that nine of the ten do nothing, and only "step by step" really helps. I
 One caution: the 400 answers are ten runs of the same 40 questions, so they say less about other questions than 400 different ones would.
 :::
 
-Now for Maya's new idea. Instead of asking her assistant to breathe, she asks it to do something useful: "Work through the problem step by step". This section shows the test that settles it. She planned it before she ran it: ten comparisons, all of them counted, whatever they showed.
+Maya has a new idea. Instead of asking her assistant to breathe, she asks it to do something useful: "Work through the problem step by step". One good evening is not enough for her now. She plans the test before she runs it: ten comparisons, all of them counted, whatever they show.
 
-In each comparison the assistant answers the same 40 sums, once without the new instruction and once with it. Ten comparisons give 40 × 10 = 400 answers from each version. With the new instruction 285 of the 400 are right. Without it, 226 of the 400 are right. That is a gain of 71.25% − 56.5% = 14.75 points.
+The new instruction wins. With it, 285 of 400 answers are right. Without it, 226 of 400 are right. (Each comparison asks the same 40 sums of both versions, and ten comparisons give 40 × 10 = 400 answers from each.) That is a gain of 71.25% − 56.5% = 14.75 points.
 
-The number should look familiar. It is almost the same gain as on that first evening. The difference is that it now rests on 400 answers from each version instead of 40. To show that difference, a gain should always be reported with an error bar.
+The number should look familiar. It is almost the same gain as on that first evening. The difference is that it now rests on 400 answers from each version instead of 40.
+
+How can she show that difference to somebody else? She can draw a line through the result, to show how far chance might have moved it. With 40 answers the line is long, and with 400 it is much shorter. The line is called an **error bar**, and a gain should always be reported with one.
 
 ::: term #bar Error bar
-A range drawn around a result. *Picture:* the "plus or minus 3 points" printed under an opinion poll. The **true gain** is the one that Maya's 40 questions would show if she could repeat the test without end, and the error bar tells you where it could reasonably be. We use a **95% interval**: if you repeated the whole experiment many times, about 95 in 100 of the ranges made this way would contain the true gain.
+A range drawn around a result. *Picture:* the "plus or minus 3 points" printed under an opinion poll. The **true gain** is the one that Maya's 40 questions would show if she could repeat the test without end, and the error bar tells you where it could reasonably be. We use a **95% interval**, the usual choice. It is made by a method that captures the true gain about 95 times in 100.
+
+**Precisely:** this is a 95% confidence interval from the percentile bootstrap. If you repeated the whole experiment many times, about 95 in 100 of the intervals made this way would contain the true gain. Here it is slightly more than 95, because pooling the 400 answers ignores that some questions are always easier than others. The 95% describes the method. It is not the probability that this one interval contains the true gain.
 :::
 
 ::: fig anatomy
@@ -1442,9 +1494,11 @@ A range drawn around a result. *Picture:* the "plus or minus 3 points" printed u
 
 ### Where an error bar comes from
 
+Maya cannot repeat her ten comparisons 2,000 times. A computer can imitate that, using only the answers she has.
+
 Imagine two bags, one for each version of the assistant. Each bag holds 400 slips of paper, one for each answer, marked "right" or "wrong". Take a slip from the first bag, write down what it says, and put it back. Do this 400 times, and you have a new set of answers that Maya might have seen. Do the same with the second bag, and work out the gain between the two new sets.
 
-The computer repeats this 2,000 times and sorts the 2,000 gains. We leave out the lowest 2.5% and the highest 2.5%, and the range that remains is the error bar. The method is called the **bootstrap**.
+The computer does this 2,000 times and sorts the 2,000 gains. We leave out the lowest 2.5% and the highest 2.5%, and the range that remains, the middle 95%, is the error bar. The method is called the **bootstrap**.
 
 :::: pill watch ch01-v11 Where an error bar comes from | 1 min
 ::: video ch01-v11
@@ -1607,7 +1661,7 @@ Maya also tried three other popular tricks: saying please, offering the assistan
 **Figure 1.17** Five ideas, ten comparisons each. *Reading guide:* each row is one idea. The dot is its gain over the plain assistant, on 400 answers from each version, and the line through it is the 95% error bar. The numbers on the right are the gain and, in brackets, the two ends of the bar, in points. Grey error bars include zero, so the idea may do nothing. The green one does not. *To remember it:* look at where the bar is, not only at the dot.
 :::
 
-Because this is a simulation, we can now look behind the curtain. "Step by step" really does help Maya's assistant, by 11.9 points on average, and that value lies inside the green error bar. The other four ideas do nothing at all. Our methods picked out the one idea that works, and raised no false alarm about the other four.
+In real life Maya would never know the whole truth. We built this simulation, so we can look behind the curtain. "Step by step" really does help Maya's assistant, by 11.9 points on average, and that value lies inside the green error bar. The other four ideas do nothing at all. Our methods picked out the one idea that works, and raised no false alarm about the other four.
 
 ::: warning Try enough tricks, and chance will make one look good
 Suppose Maya tests the plain assistant once, and then four tricks that do nothing, once each, on the same 40 questions. How often will at least one trick look 10 or more points better? In our simulation it happened in **427 of 1,000** attempts. This is a bias, like those in Section 3: if you report only the winner, its gain is too high on average. So test the winner again, on its own, before you believe it. Chapter 11 returns to this problem.
@@ -1794,6 +1848,8 @@ Does "step by step" still help the new version? Perhaps it helps more, and perha
 
 ## 9. Exercises | 5 min
 
+Sooner or later, somebody will show you a result like Maya's first evening. Here are two to practise on.
+
 :::: activity Exercise 1. A colleague's claim | 2 min
 A colleague tells you: "I changed one sentence in our prompt, and the success rate went from 70% to 78% on 100 questions." Use (1.1) and (1.2) with $p=0.7$ to judge the claim. What would you say to your colleague?
 
@@ -1947,7 +2003,7 @@ Finally, check yourself against the learning outcomes.
 ::: widget quiz
 :::
 
-**Next time.** Why did the assistant pick "24" when "36" was so much more likely? In Chapter 2 you will build a tiny text generator of your own, turn its temperature up and down, and watch the prize wheel from the inside.
+**Next time.** Why does an assistant sometimes pick a wrong number, when the right one is much more likely? In Chapter 2 you will build a tiny text generator of your own, and watch from the inside how chance picks each word.
 
 ::::: stop monday What to do on Monday
 - Ask how many questions a claim was tested on, and how many times.
