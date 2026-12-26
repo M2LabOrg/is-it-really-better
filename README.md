@@ -19,7 +19,9 @@
 
 Most decisions about AI are made on single demos and first impressions: a new prompt looks better, a new model tops a leaderboard, an update feels worse. This book teaches how LLMs and AI agents really work by building and testing them on things people care about at work and at home, and gives you the skills to know, with evidence, when something is really better.
 
-Every chapter answers a question you might actually have, teaches part of how LLMs or agents work, surprises you with a result you can rerun yourself, and leaves you with a checklist and a new function in the companion package [`isitbetter`](package/). Statistics (including design of experiments and Bayesian methods) is learned along the way, when the project needs it.
+Every chapter answers a question you might actually have, teaches part of how LLMs or agents work, surprises you with a result you can rerun yourself, and leaves you with a checklist and a new function in the companion package [`isitbetter`](package/). Statistics, including design of experiments, is learned along the way, when the project needs it. Bayesian statistics is introduced in Chapter 3, and from then on you see both the frequentist and the Bayesian view of the evidence.
+
+The book is for anyone curious about whether AI really works. On the website, each chapter is a story in short stops: make the choices yourself, or read everything in order. [How this book works](https://www.m2lab.io/books/is-it-really-better/how-this-book-works) shows you in about three minutes.
 
 ## Contents
 
