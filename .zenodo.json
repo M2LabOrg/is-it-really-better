@@ -1,0 +1,11 @@
+{
+  "title": "Is It Really Better? Honest statistics for evaluating LLMs and AI agents",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "description": "A free, open early-access book by M2Lab that teaches how LLMs and AI agents really work by building and testing them, and how to know, with evidence, when a change really makes them better. Each version adds a chapter, with its notebook, check script and the companion Python package isitbetter. Read online at https://www.m2lab.io/books/is-it-really-better. Text and figures CC BY 4.0; code MIT.",
+  "creators": [{"name": "Mesquita, Michel d. S.", "affiliation": "M2Lab"}],
+  "license": "cc-by-4.0",
+  "keywords": ["LLM evaluation", "AI agents", "statistics", "bootstrap", "permutation test", "Python", "open book"],
+  "related_identifiers": [{"identifier": "https://www.m2lab.io/books/is-it-really-better", "relation": "isAlternateIdentifier", "scheme": "url"}],
+  "language": "eng"
+}
