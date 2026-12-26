@@ -9,6 +9,7 @@
   <img alt="Made with Python" src="https://img.shields.io/badge/made%20with-Python-3776AB?style=flat-square&logo=python&logoColor=white">
   <a href="LICENSE-text"><img alt="Text licence: CC BY 4.0" src="https://img.shields.io/badge/text-CC%20BY%204.0-lightgrey?style=flat-square"></a>
   <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/code-MIT-blue?style=flat-square"></a>
+  <a href="https://doi.org/10.5281/zenodo.25653839"><img alt="DOI 10.5281/zenodo.25653839" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25653839.svg"></a>
   <a href="https://github.com/M2LabOrg/is-it-really-better/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/M2LabOrg/is-it-really-better?style=flat-square"></a>
 </p>
 
@@ -62,6 +63,10 @@ No paid API is needed on the main path: chapters use recorded runs (labelled wit
 ## Feedback
 
 Use the *Comment* link next to any section on the website, or [open an issue](https://github.com/M2LabOrg/is-it-really-better/issues). Want to know when the next chapter is out? Sign up on [m2lab.io/books](https://www.m2lab.io/books).
+
+## How to cite
+
+Mesquita, M. d. S. (2026). *Is It Really Better? Honest statistics for evaluating LLMs and AI agents* (early access). M2Lab. https://doi.org/10.5281/zenodo.25653839 (this DOI always points to the latest version).
 
 ## Licence
 
